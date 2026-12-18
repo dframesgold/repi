@@ -1,0 +1,36 @@
+# Dependencias y builds
+node_modules/
+.next/
+out/
+build/
+dist/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secretos: NUNCA en git
+.env
+.env.*
+!.env.example
+certs/
+*.p12
+*.pem
+*.cer
+*.key
+*.p8
+*service-account*.json
+google-credentials*.json
+
+# Sistema y editores
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Capturas de pantalla sueltas en la raíz (notas personales)
+/*.png

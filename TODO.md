@@ -1,0 +1,212 @@
+# To-do: Repi
+
+Última actualización: 19/12/2026
+
+---
+
+## 1. Nombre: decidido ✅
+
+**Marca: Repi.** Dominios: **repicard.es** (principal) y **repicard.com** (redirige al .es). Igual que Bring con bringcard.com. Los dos estaban libres el 19/12/2026.
+
+- [ ] **Comprar hoy repicard.es y repicard.com**, los dos en el mismo sitio (por ejemplo DonDominio, que es español y vende .es y .com). Unos 25 € al año en total.
+  - Activar la **renovación automática**: si caduca, lo puede comprar otro.
+  - Ponerlos a nombre de uno de los dos (el .es pide DNI o NIE) con un email que no vayamos a perder. Cuando haya SL, cambiar el titular a la empresa.
+  - No contratar extras (hosting, correo…) todavía.
+  - Configurar repicard.com para que redirija a repicard.es.
+- [ ] **Buscar en TMview** (tmdn.org/tmview) "Repi", "Repicard" y "Rappi". TMview incluye las marcas españolas (OEPM) y las europeas (EUIPO). Mirar las clases:
+  - 9 (software)
+  - 35 (publicidad y fidelización)
+  - 42 (software online)
+  
+  Comprobar sobre todo:
+  - si Rappi tiene la marca en España o en la UE (tiene la tarjeta RappiCard y se opone a marcas parecidas);
+  - qué tiene registrado "repi", una app de software para farmacéuticas (ActOne).
+- [ ] **Abrir @repicard en Instagram y TikTok** (o @repi.card si está cogido), aunque no publiquemos nada todavía.
+- [ ] **Registrar la marca "Repi" en la OEPM** en esas 3 clases si TMview sale limpio, antes de imprimir folletos: unos 300-350 € en total. La marca europea cuesta 850 € solo la primera clase, así que esa puede esperar.
+- [ ] **Al crear la SL**, la gestoría pide al Registro Mercantil Central un certificado de que el nombre está libre (unos 15-20 €). El nombre de la empresa puede ser distinto de la marca, por ejemplo "Repi Card SL".
+- Plan B si TMview sale mal: Rekku (rekku.es), Okku (okku.es) o Velto (velto.es está a la venta).
+- Descartados: Rapi (suena igual que RappiCard), Kuru, Loyo, Fidly, Kambak, Boomi, Loopu, Tappi.
+
+---
+
+## 1b. Desarrollo (ver `docs/ARQUITECTURA.md`, sección 8)
+
+- [x] Crear el repositorio en GitHub con TODO, MEMORY y la arquitectura.
+- [ ] Invitar a Mario al repositorio (hace falta su usuario de GitHub).
+- [ ] Instalar en los dos ordenadores: Node.js (LTS), GitHub CLI y VS Code con Claude Code.
+- [ ] Crear cuentas: Vercel, Supabase (región Frankfurt), Resend y un gestor de contraseñas compartido.
+- [ ] Crear el proyecto Next.js, conectarlo a Supabase y desplegarlo vacío en Vercel.
+- [ ] Conseguir un iPhone y un Android (mejor Samsung y Xiaomi) para pruebas.
+- Las fases 1 a 4 (tarjeta de sellos, mensajes, cobros y extras) están en `docs/ARQUITECTURA.md`.
+
+---
+
+## 2. Protección de datos (mirarlo bien)
+
+Cada negocio es el **responsable** de los datos de sus clientes. Nosotros somos el **encargado del tratamiento**: guardamos y usamos esos datos por cuenta del negocio.
+
+- [ ] Decidir qué datos pedimos: los mínimos (nombre y cumpleaños, sin teléfono ni email).
+- [ ] Poner una casilla de consentimiento para recibir avisos y ofertas al añadir la tarjeta (lo exige la ley de comercio electrónico, LSSI).
+- [ ] Política de privacidad para el cliente final, visible al añadir la tarjeta.
+- [ ] Contrato de encargado del tratamiento (art. 28 RGPD) con cada negocio, dentro de los términos que aceptan al darse de alta.
+- [ ] Lista de proveedores que tocan datos (hosting, Apple, Google, Stripe, email).
+- [ ] Registro de actividades de tratamiento (un documento interno).
+- [ ] Aviso legal y política de cookies en nuestra web.
+- [ ] Servidores dentro de la UE.
+- [ ] Leer las guías de la AEPD (aepd.es) para hacerse una idea, gratis.
+- [ ] Pedir presupuesto a un abogado o consultora de protección de datos para que nos prepare las plantillas (unos cientos de euros, una sola vez) y preguntar si la gestoría lo incluye. **Antes de cobrar al primer cliente.**
+
+---
+
+## 3. Correo, web, WhatsApp Business y banco
+
+- [ ] Web sencilla mientras no tengamos la nuestra: Framer o Carrd.
+- [ ] Correo con nuestro dominio (después de comprarlo): Google Workspace (unos 7 € al mes por persona) o Zoho Mail (tiene plan gratis). Direcciones: hola@repicard.es, mario@repicard.es y la mía.
+- [ ] WhatsApp Business (app gratis) con un número aparte (una SIM barata):
+  - perfil con logo, web y horario;
+  - mensaje de bienvenida y de ausencia;
+  - respuestas rápidas (precio, cómo funciona, demo);
+  - etiquetas para clientes: "contactado", "en prueba", "paga".
+- [ ] **Cuenta bancaria de empresa:** se abre a nombre de la empresa, así que va después de crearla. Las opciones online, como Qonto o BBVA, son rápidas y tienen IBAN español.
+
+---
+
+## 4. Cobros: domiciliación bancaria (SEPA)
+
+**Qué es:** el negocio nos autoriza a cobrarle cada mes directamente de su cuenta bancaria, como el recibo de la luz. Firma una **orden de domiciliación (mandato SEPA)** con su IBAN, una sola vez.
+
+- Hay dos modalidades:
+  - **CORE** (la normal): el pagador puede pedir que le devuelvan un cobro hasta 8 semanas después, sin dar motivos.
+  - **B2B**: solo para empresas y sin devolución, pero el banco del cliente tiene que registrar el mandato. Más lío para un negocio pequeño.
+- Para nosotros: **CORE**.
+
+**Cómo se hace:**
+
+- **Opción fácil, con Stripe (recomendada):**
+  1. Activar "Adeudo directo SEPA" en el panel de Stripe.
+  2. Al darse de alta, el negocio escribe su IBAN y acepta el mandato online. Stripe genera el texto del mandato y lo guarda.
+  3. Stripe cobra solo cada mes (unos 0,35 € por cobro, aprox.) y reintenta si falla.
+  4. El primer cobro tarda unos días en confirmarse; puede fallar si no hay saldo.
+- **Opción con el banco (más barata pero más manual):**
+  1. Pedir al banco el **identificador de acreedor SEPA** y el servicio de **remesas de recibos**.
+  2. Guardar firmado el mandato de cada cliente.
+  3. Cada mes, generar un fichero de recibos (formato SEPA, "cuaderno 19.14"; programas como Holded lo hacen) y subirlo al banco.
+
+**Tareas:**
+
+- [ ] Abrir Stripe (cuando haya empresa o autónomo) y activar tarjeta + SEPA.
+- [ ] Conectar Stripe a un programa de facturación compatible con **VeriFactu** (Holded, Quaderno…). Para sociedades es obligatorio desde el 1 de enero de 2027, si no lo vuelven a aplazar: confirmarlo con la gestoría.
+- [ ] Poner los precios siempre "+ IVA".
+
+---
+
+## 5. Forma legal: ¿SL, autónomo o qué?
+
+Durante el mes de prueba gratis **no hace falta nada**, porque no facturamos. Hay que decidirlo antes del primer cobro.
+
+| Opción | A favor | En contra |
+|---|---|---|
+| **A. Uno de los dos se hace autónomo** y factura los primeros meses | Alta gratis y en el día (Hacienda, modelo 036, y Seguridad Social por Import@ss). Tarifa plana de unos 80 € al mes el primer año. Sin gestoría cara | Responde con su patrimonio personal. Todo va a su nombre (clientes, Stripe, Apple). El reparto con el otro socio es solo de palabra o con un contrato privado. Pasar después a una SL da papeleo |
+| **B. SL entre los dos desde el principio** | Responsabilidad limitada. 50/50 claro y por escrito. Las empresas nuevas pagan un 15 % de impuesto de sociedades los 2 primeros años con beneficios. Da más confianza a los clientes | Constitución: 300-600 €. Gestoría: 60-150 € al mes. **Si los dos trabajamos en ella, los dos tenemos que ser autónomos societarios**: tarifa plana el primer año (confirmar) y luego más de 300 € al mes cada uno |
+| **C. Esperar**: validar gratis y crear la SL cuando haya, por ejemplo, 5-10 negocios que quieran pagar | No gastamos nada hasta saber que funciona | No podemos cobrar hasta tenerla. Se tarda unos días o semanas en montar |
+
+**Mi inclinación:** C, y en cuanto haya clientes que quieran pagar, B. Si hay prisa por cobrar antes, A durante unos meses.
+
+- [ ] Pedir presupuesto a 2-3 gestorías (constitución + cuota mensual) y preguntar:
+  - ¿tenemos derecho los dos a la tarifa plana como societarios?
+  - ¿cuándo nos aplica VeriFactu?
+  - ¿incluís los textos de protección de datos?
+- [ ] Si alguno cobra el paro, preguntar por **capitalizar el paro** para montar la empresa.
+
+---
+
+## 6. Pedir Apple Wallet y Google Wallet (empezar ya, tarda)
+
+**Apple:**
+
+- [ ] Darse de alta en el **Apple Developer Program** (99 € al año).
+  - Como persona física: rápido, pero sale nuestro nombre.
+  - Como empresa: hace falta la SL y un **número D-U-N-S** (gratis, pero puede tardar días o semanas).
+- [ ] Crear un **Pass Type ID** y su certificado (en Certificates, Identifiers & Profiles). Con eso el servidor firma las tarjetas y envía las actualizaciones.
+- No hace falta pasar la revisión de la App Store para las tarjetas.
+
+**Google:**
+
+- [ ] Crear cuenta de emisor en la **Google Pay & Wallet Console**.
+- [ ] Activar la **Google Wallet API** en Google Cloud y vincular una cuenta de servicio.
+- [ ] Crear la tarjeta de fidelización y probarla en modo demo (solo funciona con cuentas de prueba).
+- [ ] **Pedir acceso de publicación.** Google lo revisa y, hasta que lo aprueba, los clientes reales no pueden añadir la tarjeta.
+
+---
+
+## 7. Producto: enseñar cada mes cuántas visitas les hemos traído (IMPORTANTE)
+
+Si el dueño no ve que le traemos clientes, se da de baja cuando revisa gastos. Cómo hacerlo:
+
+- **No hace falta una web distinta por negocio.** Una sola web con login, donde cada negocio entra con su cuenta y ve solo sus datos, como Booksy o Stripe.
+- Cada negocio tiene además su **página pública** (por ejemplo, nombre.es/barberia-paco), que es la que abre el QR del mostrador para añadir la tarjeta.
+- Qué enseñar en el panel:
+  - tarjetas nuevas este mes;
+  - visitas (sellos);
+  - premios canjeados;
+  - **clientes que volvieron después de un mensaje**;
+  - **dinero estimado** = visitas × ticket medio (el dueño pone su ticket medio). Indicar siempre que es una estimación.
+- **Lo más importante: un informe mensual automático por email o WhatsApp**, porque la mayoría de dueños nunca entrará al panel. Por ejemplo: "En noviembre: 34 tarjetas nuevas, 112 visitas, 18 clientes recuperados ≈ 630 €".
+
+- [ ] Decidir qué datos guardamos para poder calcularlo (visitas con fecha, mensajes enviados y quién vino después).
+- [ ] Diseñar el panel y el informe mensual.
+- [ ] Si empezamos con una plataforma de marca blanca, comprobar que tenga estadísticas así.
+
+---
+
+## 8. Reseñas en Google
+
+- [ ] Función: después de una visita (por ejemplo, la 2ª), la tarjeta manda un aviso: "¿Qué tal? Si te ha gustado, déjanos una reseña", con el enlace de reseñas del negocio (lo saca de su Perfil de Empresa de Google).
+- **Sin dar sellos ni premios a cambio:** Google lo prohíbe.
+- **Pedirla a todos los clientes, no solo a los contentos:** filtrar también va contra sus normas.
+- [ ] Que el dueño pueda pegar su enlace de reseñas en el panel.
+
+---
+
+## 9. Precio fundador
+
+- [ ] **Para los 20 primeros: 19 € al mes + IVA para siempre** (mientras no se den de baja), a cambio de una opinión por escrito y un vídeo corto (30-60 s).
+- [ ] Dejarlo por escrito (vale un email) con permiso para usar su nombre, logo y vídeo.
+- [ ] Llevar una lista de quién tiene precio fundador.
+
+---
+
+## 10. Instagram y TikTok
+
+- [ ] **Contar el proceso en público**: "Día 1 vendiendo nuestra startup puerta a puerta en Madrid", los "no", el primer cliente…
+- [ ] **Mostrar casos con datos reales**, con permiso del negocio: "Esta cafetería ha recuperado 40 clientes este mes".
+- [ ] Vídeo demo: la tarjeta entra en el Wallet en 10 segundos.
+- [ ] Pedir permiso antes de grabar dentro de un local y no sacar caras de clientes sin permiso.
+- [ ] Publicar el mismo vídeo en los dos sitios, 3-4 veces por semana.
+
+---
+
+## Otras cosas pendientes (de la primera conversación)
+
+- [ ] **Pacto de socios con Mario**, por escrito y antes de que haya dinero:
+  - porcentajes y quién hace qué;
+  - cuánto dinero pone cada uno;
+  - qué pasa si uno lo deja;
+  - que el código y la marca son de la empresa.
+- [ ] **Decidir quién programa**: nosotros con IA, un socio técnico, un freelance, o empezar con una plataforma de marca blanca.
+- [ ] **Definir qué es "sale bien"** antes de la prueba. Por ejemplo: de 10 negocios, al menos 5 pagan, y cada uno consigue más de 50 tarjetas en 30 días.
+- [ ] **Probar en móviles reales**: un Samsung de gama A, un Xiaomi/Redmi barato y un iPhone viejo. Preparar una tarjeta web para Huawei.
+- [ ] **Mirar a la competencia** (Loyaltygo, Booksy, SumUp Fidelidad, Loyapp, Pushwoosh) y decidir el precio.
+- [ ] **Elegir 1-2 sectores y un barrio de Madrid** para empezar (por ejemplo, cafeterías y barberías). Sectores posibles:
+
+  | Negocio | Frecuencia | Mecánica típica | Qué les vendemos |
+  |---|---|---|---|
+  | Cafetería o panadería | Diaria | 10 cafés → 1 gratis | Escaneo en 1 segundo, porque hay cola |
+  | Barbería o peluquería | Cada 3-6 semanas | 5 cortes → premio | Aviso de "te toca corte" y botón de reservar |
+  | Uñas o estética | Cada 2-4 semanas | Sellos y regalo de cumpleaños | Bonos de sesiones |
+  | Bar con menú del día | Semanal | 5 menús → postre gratis | Ofertas para días flojos |
+  | Lavacoches | Mensual | 6º lavado gratis | Bonos de prepago |
+  | Gimnasio, yoga o pilates | Varias veces por semana | Bonos y asistencia | Recuperar a los que dejan de venir |
+
+  Mismo producto con plantillas por sector, no un producto distinto para cada uno. Ojo: Booksy ya incluye tarjetas de sellos para peluquerías.
+- [ ] **Folleto A5 con un QR** que añada una tarjeta de ejemplo a su móvil: el folleto es la demo.
