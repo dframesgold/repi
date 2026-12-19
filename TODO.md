@@ -13,7 +13,16 @@
   - Ponerlos a nombre de uno de los dos (el .es pide DNI o NIE) con un email que no vayamos a perder. Cuando haya SL, cambiar el titular a la empresa.
   - No contratar extras (hosting, correo…) todavía.
   - Configurar repicard.com para que redirija a repicard.es.
-- [ ] **Buscar en TMview** (tmdn.org/tmview) "Repi", "Repicard" y "Rappi". TMview incluye las marcas españolas (OEPM) y las europeas (EUIPO). Mirar las clases:
+- **Comprobado el 19/12/2026:**
+  - repicard.es y repicard.com siguen libres.
+  - En TikTok están libres @repicard, @repi.card, @repicard.es y @repi_card (@repi está cogido).
+  - En Instagram no se puede comprobar sin iniciar sesión: se verá al crear la cuenta.
+  - No existe ninguna empresa "Repi SL" ni "Repicard". Hay "Repi Automoción SL" (Barcelona, recambios) y "Repiaix SL" (Girona), así que "Repicard SL" no choca.
+  - Las marcas hay que buscarlas a mano: TMview bloquea las consultas automáticas y la OEPM tiene captcha.
+- [ ] **Buscar en TMview** (tmdn.org/tmview) "Repi", "Repicard" y "Rappi". TMview incluye las marcas españolas (OEPM) y las europeas (EUIPO).
+  - Filtros: Offices **ES**, **EM** y **WO**; estado "Registered" y "Filed".
+  - Repasarlo también en el Localizador de la OEPM (consultas2.oepm.es/LocalizadorWeb) con "que contengan: repi".
+  - Mirar las clases:
   - 9 (software)
   - 35 (publicidad y fidelización)
   - 42 (software online)
@@ -61,7 +70,15 @@ Cada negocio es el **responsable** de los datos de sus clientes. Nosotros somos 
 ## 3. Correo, web, WhatsApp Business y banco
 
 - [ ] Web sencilla mientras no tengamos la nuestra: Framer o Carrd.
-- [ ] Correo con nuestro dominio (después de comprarlo): Google Workspace (unos 7 € al mes por persona) o Zoho Mail (tiene plan gratis). Direcciones: hola@repicard.es, mario@repicard.es y la mía.
+- [ ] Correo con nuestro dominio (después de comprarlo): **Google Workspace** (unos 7-8 € al mes por persona) o Zoho Mail (tiene plan gratis).
+  - Dos usuarios (el mío y mario@repicard.es) y **hola@repicard.es como grupo gratis** que llega a los dos.
+  - Pasos:
+    1. Alta en workspace.google.com con el dominio repicard.es.
+    2. Verificar el dominio con el registro TXT que da Google (se pone en el panel DNS de DonDominio).
+    3. Poner los registros MX de Google.
+    4. Poner SPF (`v=spf1 include:_spf.google.com ~all`), activar DKIM en la consola de Google y poner DMARC (`v=DMARC1; p=none`). Así los emails a negocios no caen en spam.
+    5. Crear el usuario de Mario y el grupo hola@.
+- [ ] **Usar el correo de empresa (no el personal) para todas las cuentas:** Apple Developer, Google Wallet, Stripe, Vercel, Supabase, Instagram, TikTok… Guardar las contraseñas en un gestor compartido (Bitwarden) y activar la verificación en dos pasos.
 - [ ] WhatsApp Business (app gratis) con un número aparte (una SIM barata):
   - perfil con logo, web y horario;
   - mensaje de bienvenida y de ausencia;
@@ -178,6 +195,21 @@ Si el dueño no ve que le traemos clientes, se da de baja cuando revisa gastos. 
 
 ## 10. Instagram y TikTok
 
+- [ ] **Crear las cuentas con hola@repicard.es** (después de tener el correo):
+  - **Instagram:** usuario @repicard (si está cogido, @repicard.es o @repi.card).
+    - Pasarla a cuenta profesional → Empresa.
+    - Bio y enlace a repicard.es.
+  - **TikTok:** usuario @repicard (libre a 19/12/2026).
+    - Pasarla a cuenta de empresa.
+    - Ojo: en las cuentas de empresa solo se puede usar música de la biblioteca comercial.
+  - Reservar también @repicard en YouTube y crear la página de LinkedIn.
+  - Mismo usuario, foto (el logo) y bio en todas.
+- [ ] Primeros vídeos:
+  1. "Montamos una startup en Madrid: día 1".
+  2. Los 50 nombres que descartamos (la historia de Rapi y Rappi).
+  3. Preguntando por la calle a dueños de cafeterías si usan tarjeta de sellos.
+  4. Por qué la tarjeta de cartón no funciona.
+  5. La demo: la tarjeta entra en el Wallet en 10 segundos (cuando el producto funcione).
 - [ ] **Contar el proceso en público**: "Día 1 vendiendo nuestra startup puerta a puerta en Madrid", los "no", el primer cliente…
 - [ ] **Mostrar casos con datos reales**, con permiso del negocio: "Esta cafetería ha recuperado 40 clientes este mes".
 - [ ] Vídeo demo: la tarjeta entra en el Wallet en 10 segundos.

@@ -76,6 +76,15 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - Creado el repositorio en GitHub con `TODO.md`, `MEMORY.md`, `AGENTS.md`, `CLAUDE.md` y `README.md`.
 - Instalado Node.js v26 en el ordenador de Diego.
 - Quitada la coautoría de la IA en los commits: van solo a nombre de quien los hace.
+- Invitado Mario al repositorio (pendiente de que acepte).
+- Comprobado otra vez:
+  - repicard.es y repicard.com libres;
+  - TikTok @repicard libre;
+  - Instagram no se puede comprobar sin iniciar sesión;
+  - no existe ninguna empresa "Repi SL" ni "Repicard" (sí "Repi Automoción SL" y "Repiaix SL", sin conflicto).
+  
+  Las marcas (TMview y OEPM) hay que buscarlas a mano, porque tienen protección contra consultas automáticas.
+- Orden acordado: comprobar marcas → comprar dominios → correo de empresa (Google Workspace) → Instagram y TikTok con hola@repicard.es.
 - **Siguiente:** comprar dominios, TMview, invitar a Mario, instalar Node.js, pedir Apple Developer y Google Wallet, y crear el proyecto Next.js (fase 0).
 
 ### 18/12/2026: Diego
