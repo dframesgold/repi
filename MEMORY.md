@@ -11,7 +11,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 *Actualizar en cada sesión.*
 
 - **Fase:** 0 → 1. Empezamos a programar: esqueleto del proyecto (paso 1 del plan).
-- **Última actualización:** 20/12/2026
+- **Última actualización:** 21/12/2026
 - **Reparto:**
   - **Diego + IA:** desarrollo.
   - **Mario:** redes sociales, logo y vídeos.
@@ -20,14 +20,17 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   - dominio **somosrepi.com** (Porkbun, con reenvío de correo);
   - cuentas de Instagram y TikTok;
   - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado);
-  - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (PR #1, fusionado en `main`).
+  - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (PR #1, fusionado en `main`);
+  - **web pública** (portada de somosrepi.com) con paleta provisional (rama `feature/web-publica`);
+  - marca "repi" libre en TMview (búsqueda de Diego, 21/12/2026).
+- **Móviles de prueba:** hay un iPhone y un Android.
 - **Siguiente (desarrollo):**
-  1. Cuentas: Vercel y Supabase (gratis), Apple Developer (99 €/año, a título personal de momento) y Google Pay & Wallet Console.
+  1. Cuentas: Vercel y Supabase (gratis), Google Wallet (Diego, hoy) y Apple Developer (Diego, 22/12/2026).
   2. Publicar en Vercel con somosrepi.com y conectar Supabase.
-  3. Prueba con Apple Wallet: una tarjeta de verdad en un iPhone que se actualiza sola.
-  4. Prueba con Google Wallet.
+  3. Prueba con Google Wallet.
+  4. Prueba con Apple Wallet: una tarjeta de verdad en el iPhone que se actualiza sola.
   5. Escáner.
-- **Siguiente (negocio):** buscar la marca en TMview; activar la renovación automática del dominio.
+- **Siguiente (negocio):** solicitar la marca REPI en la OEPM (clases 35 y 42, y la 9 si hay presupuesto); activar la renovación automática del dominio.
 - **Bloqueos:** para probar Wallet hacen falta las cuentas de Apple Developer y Google.
 
 ---
@@ -70,6 +73,20 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 21/12/2026: Diego
+
+- Fusionado el PR #1 (esqueleto) en `main`.
+- **Web pública** (rama `feature/web-publica`):
+  - portada de somosrepi.com, pensada primero para el móvil: portada con la tarjeta de ejemplo en el Wallet, cómo funciona, funciones, sectores, oferta (primer mes gratis, precio especial para los 20 primeros) y preguntas frecuentes;
+  - **paleta provisional** en `src/app/globals.css` (rojo sello, crema, negro tinta y mostaza), para cambiarla cuando Mario tenga el logo;
+  - correo de contacto en `src/lib/site.ts` (hola@somosrepi.com; comprobar que existe).
+  
+  Mario había empezado otra web por su lado: se decidirá cuál se queda.
+- Marca "repi" libre en TMview. Apuntados en `TODO.md` los pasos para solicitarla en la OEPM.
+- Apuntados en `TODO.md` los pasos exactos de Google Wallet: cuenta de emisor, Google Cloud, cuenta de servicio, Users con acceso Developer y cuentas de prueba.
+- Quitado el pacto de socios de las tareas (decisión de Diego).
+- **Siguiente:** Diego crea las cuentas de Google Wallet (hoy) y Apple Developer (22/12/2026); publicar la web en Vercel.
 
 ### 20/12/2026: Diego
 

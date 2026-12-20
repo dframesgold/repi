@@ -1,15 +1,31 @@
 @import "tailwindcss";
 
+/*
+  Paleta PROVISIONAL de Repi ("tinta de sello").
+  Cuando Mario tenga el logo y los colores definitivos, se cambian aquí y se actualiza toda la web.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #1c1917; /* negro tinta: textos */
+  --paper: #fff8f0; /* crema papel: fondo */
+  --stamp: #e8452c; /* rojo sello: color principal */
+  --mustard: #f2b705; /* mostaza: premios y detalles */
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-stamp: var(--stamp);
+  --color-mustard: var(--mustard);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {

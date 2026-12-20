@@ -12,13 +12,24 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "La tarjeta de sellos de tu negocio, en Apple Wallet y Google Wallet. Sin app y sin papel.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://somosrepi.com"),
   title: {
     default: "Repi: tarjetas de fidelización en el móvil",
     template: "%s · Repi",
   },
-  description:
-    "La tarjeta de sellos de tu negocio, en Apple Wallet y Google Wallet. Sin app y sin papel.",
+  description,
+  openGraph: {
+    title: "Repi: haz que tus clientes repitan",
+    description,
+    url: "/",
+    siteName: "Repi",
+    locale: "es_ES",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
