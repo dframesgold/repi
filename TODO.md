@@ -39,10 +39,13 @@
 ## 1b. Desarrollo (ver `docs/ARQUITECTURA.md`, sección 8)
 
 - [x] Crear el repositorio en GitHub con TODO, MEMORY y la arquitectura.
-- [ ] Invitar a Mario al repositorio (hace falta su usuario de GitHub).
-- [ ] Instalar en los dos ordenadores: Node.js (LTS), GitHub CLI y VS Code con Claude Code.
-- [ ] Crear cuentas: Vercel, Supabase (región Frankfurt), Resend y un gestor de contraseñas compartido.
-- [x] Crear el proyecto Next.js (esqueleto con las 4 pantallas, API de prueba y comprobación automática en GitHub).
+- [x] Invitar a Mario al repositorio.
+- [x] Instalar Node.js, GitHub CLI y git en el ordenador de Diego. (Mario lo hará cuando programe.)
+- [ ] **Vercel:** vercel.com/signup → "Continue with GitHub" (dframesgold) → plan Hobby (gratis).
+- [ ] **Supabase:** supabase.com → entrar con GitHub → New project → nombre `repi`, región **Central EU (Frankfurt)**. Guardar la contraseña de la base de datos en el gestor de contraseñas.
+- [ ] **Gestor de contraseñas compartido** con Mario (Bitwarden, gratis para 2 personas): ahí van todas las contraseñas y claves.
+- [ ] Resend (emails): más adelante.
+- [x] Crear el proyecto Next.js (esqueleto con las 4 pantallas, API de prueba y comprobación automática en GitHub). PR #1 fusionado el 20/12/2026.
 - [ ] Conectarlo a Supabase y desplegarlo en Vercel (hacen falta las cuentas).
 - [ ] Conseguir un iPhone y un Android (mejor Samsung y Xiaomi) para pruebas.
 - Las fases 1 a 4 (tarjeta de sellos, mensajes, cobros y extras) están en `docs/ARQUITECTURA.md`.
@@ -141,16 +144,19 @@ Durante el mes de prueba gratis **no hace falta nada**, porque no facturamos. Ha
 
 **Apple:**
 
-- [ ] Darse de alta en el **Apple Developer Program** (99 € al año).
-  - Como persona física: rápido, pero sale nuestro nombre.
-  - Como empresa: hace falta la SL y un **número D-U-N-S** (gratis, pero puede tardar días o semanas).
-- [ ] Crear un **Pass Type ID** y su certificado (en Certificates, Identifiers & Profiles). Con eso el servidor firma las tarjetas y envía las actualizaciones.
+- [ ] Darse de alta en el **Apple Developer Program** (99 € al año), **a título personal** (decidido el 20/12/2026; se pasa a empresa cuando exista la SL).
+  - Opción más fácil: app **Apple Developer** en el iPhone → pestaña Cuenta → Inscribirse → foto del DNI → pagar desde la app.
+  - Opción web: developer.apple.com/programs/enroll → tipo "Individual / Sole Proprietor".
+  - Hace falta un Apple ID con verificación en dos pasos (vale el personal del iPhone).
+  - Apple suele aprobarlo en 1-2 días y manda el email "Welcome to the Apple Developer Program".
+- [ ] (Juntos, cuando esté aprobado) Crear un **Pass Type ID** y su certificado (en Certificates, Identifiers & Profiles). Con eso el servidor firma las tarjetas y envía las actualizaciones.
 - No hace falta pasar la revisión de la App Store para las tarjetas.
 
-**Google:**
+**Google (gratis):**
 
-- [ ] Crear cuenta de emisor en la **Google Pay & Wallet Console**.
-- [ ] Activar la **Google Wallet API** en Google Cloud y vincular una cuenta de servicio.
+- [ ] Crear una **cuenta de Google con el correo de la empresa** (accounts.google.com → Crear cuenta → "Usar mi dirección de correo actual"), para que sea de Repi y no personal.
+- [ ] Entrar con esa cuenta en **pay.google.com/business/console**, crear el perfil de empresa (Repi, España) y abrir **Google Wallet API** → aceptar condiciones. Apuntar el **Issuer ID** (un número largo): no es secreto, pero no se cambia nunca.
+- [ ] (Juntos) Activar la **Google Wallet API** en Google Cloud y vincular una cuenta de servicio.
 - [ ] Crear la tarjeta de fidelización y probarla en modo demo (solo funciona con cuentas de prueba).
 - [ ] **Pedir acceso de publicación.** Google lo revisa y, hasta que lo aprueba, los clientes reales no pueden añadir la tarjeta.
 

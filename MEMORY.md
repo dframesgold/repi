@@ -20,7 +20,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   - dominio **somosrepi.com** (Porkbun, con reenvío de correo);
   - cuentas de Instagram y TikTok;
   - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado);
-  - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (rama `feature/esqueleto`, PR abierto).
+  - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (PR #1, fusionado en `main`).
 - **Siguiente (desarrollo):**
   1. Cuentas: Vercel y Supabase (gratis), Apple Developer (99 €/año, a título personal de momento) y Google Pay & Wallet Console.
   2. Publicar en Vercel con somosrepi.com y conectar Supabase.
