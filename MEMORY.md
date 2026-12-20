@@ -118,5 +118,4 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   - cobros con Stripe y SEPA;
   - Android;
   - sectores;
-  - captación;
-  - pacto de socios.
+  - captación.

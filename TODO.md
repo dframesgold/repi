@@ -1,6 +1,6 @@
 # To-do: Repi
 
-Última actualización: 20/12/2026
+Última actualización: 21/12/2026
 
 ---
 
@@ -17,7 +17,7 @@
   - En Instagram no se puede comprobar sin iniciar sesión: se verá al crear la cuenta.
   - No existe ninguna empresa "Repi SL" ni "Repicard". Hay "Repi Automoción SL" (Barcelona, recambios) y "Repiaix SL" (Girona), así que "Repicard SL" no choca.
   - Las marcas hay que buscarlas a mano: TMview bloquea las consultas automáticas y la OEPM tiene captcha.
-- [ ] **Buscar en TMview** (tmdn.org/tmview) "Repi", "Repicard" y "Rappi". TMview incluye las marcas españolas (OEPM) y las europeas (EUIPO).
+- [x] **Buscar en TMview** (hecho el 21/12/2026: "repi" está libre). Detalles de la búsqueda: "Repi", "Repicard" y "Rappi". TMview incluye las marcas españolas (OEPM) y las europeas (EUIPO).
   - Filtros: Offices **ES**, **EM** y **WO**; estado "Registered" y "Filed".
   - Repasarlo también en el Localizador de la OEPM (consultas2.oepm.es/LocalizadorWeb) con "que contengan: repi".
   - Mirar las clases:
@@ -29,7 +29,20 @@
   - si Rappi tiene la marca en España o en la UE (tiene la tarjeta RappiCard y se opone a marcas parecidas);
   - qué tiene registrado "repi", una app de software para farmacéuticas (ActOne).
 - [x] **Abrir las cuentas de Instagram y TikTok** (hecho el 20/12/2026). Mario se encarga de las redes, el logo y los vídeos.
-- [ ] **Registrar la marca "Repi" en la OEPM** en esas 3 clases si TMview sale limpio, antes de imprimir folletos: unos 300-350 € en total. La marca europea cuesta 850 € solo la primera clase, así que esa puede esperar.
+- [ ] **Registrar la marca "Repi" en la OEPM.** Que esté libre no la reserva: es de quien la solicita primero.
+  - Cuándo: antes de que Mario publique mucho con el nombre y antes de imprimir folletos.
+  - Dónde: sede electrónica de la OEPM (sede.oepm.gob.es) → Marcas → solicitud de marca. Hace falta identificarse con certificado digital, DNIe o Cl@ve.
+  - Qué pedir:
+    - **Marca denominativa** con el texto **REPI** (protege la palabra con cualquier letra o logo);
+    - titular: Diego, como persona física. Cuando exista la SL, se le cede.
+  - Clases y productos. Comprobar en TMclass (tmclass.tmdn.org) que los textos son aceptados:
+    - **35:** gestión de programas de fidelización de clientes; publicidad.
+    - **42:** software como servicio (SaaS) para crear y gestionar tarjetas de fidelización digitales.
+    - **9:** software descargable para tarjetas de fidelización.
+    - Si hay que ahorrar, 35 y 42 son las importantes.
+  - Coste: unos 300-350 € las 3 clases (unos 220 € con 2). La propia web calcula el total al pagar.
+  - Después: la OEPM la publica, hay 2 meses para que alguien se oponga y, si no hay problemas, se concede en unos 4-6 meses. Dura 10 años, renovables.
+  - La marca europea (850 € solo la primera clase) puede esperar.
 - [ ] **Al crear la SL**, la gestoría pide al Registro Mercantil Central un certificado de que el nombre está libre (unos 15-20 €). El nombre de la empresa puede ser distinto de la marca, por ejemplo "Repi Card SL".
 - Plan B si TMview sale mal: Rekku (rekku.es), Okku (okku.es) o Velto (velto.es está a la venta).
 - Descartados: Rapi (suena igual que RappiCard), Kuru, Loyo, Fidly, Kambak, Boomi, Loopu, Tappi.
@@ -155,9 +168,21 @@ Durante el mes de prueba gratis **no hace falta nada**, porque no facturamos. Ha
 **Google (gratis):**
 
 - [ ] Crear una **cuenta de Google con el correo de la empresa** (accounts.google.com → Crear cuenta → "Usar mi dirección de correo actual"), para que sea de Repi y no personal.
-- [ ] Entrar con esa cuenta en **pay.google.com/business/console**, crear el perfil de empresa (Repi, España) y abrir **Google Wallet API** → aceptar condiciones. Apuntar el **Issuer ID** (un número largo): no es secreto, pero no se cambia nunca.
-- [ ] (Juntos) Activar la **Google Wallet API** en Google Cloud y vincular una cuenta de servicio.
-- [ ] Crear la tarjeta de fidelización y probarla en modo demo (solo funciona con cuentas de prueba).
+- [ ] **Cuenta de emisor** (pay.google.com/business/console, con la cuenta de Google de la empresa):
+  1. Rellenar el nombre público del negocio (**Repi**) y aceptar las condiciones.
+  2. En la tarjeta "Google Wallet API": **Create a pass** → **Build your first pass** → aceptar las condiciones de la Google Wallet API.
+  3. Apuntar el **Issuer ID** (un número largo que sale en la página de la Google Wallet API). No es secreto, pero no se cambia nunca.
+- [ ] **Google Cloud** (console.cloud.google.com, con la misma cuenta):
+  1. Crear un proyecto llamado `repi`.
+  2. APIs y servicios → Biblioteca → buscar "Google Wallet API" → **Habilitar**.
+  3. IAM y administración → Cuentas de servicio → **Crear cuenta de servicio** (nombre `repi-wallet`, sin roles) → Listo.
+  4. Abrir esa cuenta → pestaña Claves → Agregar clave → Crear clave nueva → **JSON**. Se descarga un archivo.
+     - ⚠️ Es una clave secreta. Guardarla en el gestor de contraseñas y en la carpeta `certs/` del proyecto, que no se sube a GitHub. Nunca por chat ni por email.
+  5. Copiar el email de la cuenta de servicio (acaba en `@...iam.gserviceaccount.com`).
+- [ ] **Autorizar la cuenta de servicio**: en la Pay & Wallet Console → **Users** → invitar ese email con acceso **Developer**.
+- [ ] **Cuentas de prueba**: Google Wallet API → **Manage** → **Set up test accounts** → añadir la cuenta de Google del móvil Android → Update testers.
+  - Mientras estemos en modo prueba, solo esas cuentas (y los admins y developers) pueden guardar tarjetas, y salen con "[TEST ONLY]".
+- [ ] (Juntos) Crear la tarjeta de fidelización y probarla en el Android.
 - [ ] **Pedir acceso de publicación.** Google lo revisa y, hasta que lo aprueba, los clientes reales no pueden añadir la tarjeta.
 
 ---
@@ -226,14 +251,9 @@ Si el dueño no ve que le traemos clientes, se da de baja cuando revisa gastos. 
 
 ## Otras cosas pendientes (de la primera conversación)
 
-- [ ] **Pacto de socios con Mario**, por escrito y antes de que haya dinero:
-  - porcentajes y quién hace qué;
-  - cuánto dinero pone cada uno;
-  - qué pasa si uno lo deja;
-  - que el código y la marca son de la empresa.
-- [ ] **Decidir quién programa**: nosotros con IA, un socio técnico, un freelance, o empezar con una plataforma de marca blanca.
+- [x] **Decidir quién programa**: Diego con IA (decidido el 20/12/2026).
 - [ ] **Definir qué es "sale bien"** antes de la prueba. Por ejemplo: de 10 negocios, al menos 5 pagan, y cada uno consigue más de 50 tarjetas en 30 días.
-- [ ] **Probar en móviles reales**: un Samsung de gama A, un Xiaomi/Redmi barato y un iPhone viejo. Preparar una tarjeta web para Huawei.
+- [x] **Móviles para probar**: tenemos un iPhone y un Android (21/12/2026). Más adelante, preparar una tarjeta web para Huawei.
 - [ ] **Mirar a la competencia** (Loyaltygo, Booksy, SumUp Fidelidad, Loyapp, Pushwoosh) y decidir el precio.
 - [ ] **Elegir 1-2 sectores y un barrio de Madrid** para empezar (por ejemplo, cafeterías y barberías). Sectores posibles:
 
