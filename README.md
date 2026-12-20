@@ -26,6 +26,24 @@ Empezamos en Madrid. Web: **somosrepi.com** (en construcción).
 5. Abre la carpeta con tu IA y dile: *"Lee AGENTS.md y MEMORY.md y dime por dónde vamos"*.
 6. Al acabar cada sesión, pídele que actualice `MEMORY.md`.
 
+## Arrancar la app en tu ordenador
+
+```bash
+npm install           # la primera vez (y cuando cambien las dependencias)
+cp .env.example .env.local   # la primera vez; rellena las claves que tengamos
+npm run dev           # abre http://localhost:3000
+```
+
+| Dirección local | Qué es |
+|---|---|
+| http://localhost:3000 | Web pública |
+| http://localhost:3000/panel | Panel del negocio |
+| http://localhost:3000/t/prueba | Página de alta del cliente (la que abre el QR) |
+| http://localhost:3000/escanear/prueba | Escáner del empleado |
+| http://localhost:3000/api/health | Comprobación de que el servidor responde |
+
+Antes de subir código: `npm run check` (linter, tipos y build).
+
 ## Forma de trabajar
 
 - `main` siempre funciona. Cada tarea va en una rama y se abre un Pull Request para que el otro lo revise.

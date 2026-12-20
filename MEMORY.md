@@ -19,10 +19,11 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   - idea, modelo de negocio y nombre (Repi);
   - dominio **somosrepi.com** (Porkbun, con reenvío de correo);
   - cuentas de Instagram y TikTok;
-  - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado).
+  - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado);
+  - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (rama `feature/esqueleto`, PR abierto).
 - **Siguiente (desarrollo):**
-  1. Esqueleto del proyecto Next.js (rama `feature/esqueleto`).
-  2. Cuentas: Vercel y Supabase (gratis), Apple Developer (99 €/año, a título personal de momento) y Google Pay & Wallet Console.
+  1. Cuentas: Vercel y Supabase (gratis), Apple Developer (99 €/año, a título personal de momento) y Google Pay & Wallet Console.
+  2. Publicar en Vercel con somosrepi.com y conectar Supabase.
   3. Prueba con Apple Wallet: una tarjeta de verdad en un iPhone que se actualiza sola.
   4. Prueba con Google Wallet.
   5. Escáner.
@@ -75,7 +76,14 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - Comprado **somosrepi.com** en Porkbun. Creados el correo (reenvío de Porkbun) y las cuentas de Instagram y TikTok.
 - Documentos cambiados de repicard a somosrepi.com: arquitectura, AGENTS, README y TODO.
 - Reparto: Mario lleva redes, logo y vídeos; Diego y la IA se ponen con el desarrollo.
-- **Siguiente:** esqueleto del proyecto Next.js y cuentas de Vercel, Supabase, Apple Developer y Google Wallet.
+- **Esqueleto del proyecto creado** (rama `feature/esqueleto`):
+  - Next.js 16.5 + React 19 + TypeScript + Tailwind 4, con Cache Components activado (por defecto en esta versión);
+  - pantallas provisionales: `/`, `/panel`, `/t/[code]` y `/escanear/[token]`; API `/api/health`;
+  - `.env.example` con todas las claves que harán falta (sin valores);
+  - GitHub Actions: linter, tipos y build en cada PR (`npm run check` en local);
+  - comprobado: build sin errores y todas las rutas responden.
+- Notas técnicas de Next.js 16 apuntadas en `AGENTS.md`: `params` es una promesa y va dentro de `<Suspense>`; middleware ahora se llama `proxy`.
+- **Siguiente:** cuentas de Vercel, Supabase, Apple Developer y Google Wallet; publicar en Vercel con somosrepi.com.
 
 ### 19/12/2026: Diego
 

@@ -42,7 +42,8 @@
 - [ ] Invitar a Mario al repositorio (hace falta su usuario de GitHub).
 - [ ] Instalar en los dos ordenadores: Node.js (LTS), GitHub CLI y VS Code con Claude Code.
 - [ ] Crear cuentas: Vercel, Supabase (región Frankfurt), Resend y un gestor de contraseñas compartido.
-- [ ] Crear el proyecto Next.js, conectarlo a Supabase y desplegarlo vacío en Vercel.
+- [x] Crear el proyecto Next.js (esqueleto con las 4 pantallas, API de prueba y comprobación automática en GitHub).
+- [ ] Conectarlo a Supabase y desplegarlo en Vercel (hacen falta las cuentas).
 - [ ] Conseguir un iPhone y un Android (mejor Samsung y Xiaomi) para pruebas.
 - Las fases 1 a 4 (tarjeta de sellos, mensajes, cobros y extras) están en `docs/ARQUITECTURA.md`.
 

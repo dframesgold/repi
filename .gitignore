@@ -1,9 +1,12 @@
 # Dependencias y builds
 node_modules/
+/.pnp
+.pnp.*
 .next/
 out/
 build/
 dist/
+coverage/
 .vercel/
 *.tsbuildinfo
 next-env.d.ts
@@ -21,9 +24,10 @@ certs/
 *service-account*.json
 google-credentials*.json
 
-# Sistema y editores
+# Sistema, editores y logs
 .DS_Store
 *.log
+npm-debug.log*
 .idea/
 .vscode/*
 !.vscode/extensions.json

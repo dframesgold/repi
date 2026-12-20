@@ -223,7 +223,8 @@ Los **secretos** (claves de Stripe, Supabase y Resend, certificado de Apple, JSO
 - [ ] Instalar en los dos ordenadores: Node.js (LTS), git, GitHub CLI (`gh`) y VS Code con Claude Code u otra IA.
 - [ ] Cuentas: GitHub (Mario invitado al repo), Vercel, Supabase, Resend, gestor de contraseñas.
 - [ ] **Pedir ya** (tardan): Apple Developer Program y cuenta de emisor en Google Pay & Wallet Console.
-- [ ] Crear el proyecto Next.js, conectarlo a Supabase y desplegarlo vacío en Vercel.
+- [x] Crear el proyecto Next.js (esqueleto con las 4 pantallas, API de prueba y comprobación automática en GitHub).
+- [ ] Conectarlo a Supabase y desplegarlo en Vercel (hacen falta las cuentas).
 - [ ] Apuntar el dominio a Vercel: somosrepi.com y app.somosrepi.com (el DNS está en Porkbun).
 
 ### Fase 1: Tarjeta de sellos, lo mínimo para los pilotos (semanas 2-5)
