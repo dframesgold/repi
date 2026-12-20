@@ -41,7 +41,7 @@ Vale para Claude, ChatGPT, Cursor, Copilot o cualquier otra IA que trabaje en es
   - todas las tablas llevan `business_id` y tienen seguridad por filas (RLS) en Supabase;
   - servidores en la UE.
 - **No cambiar nunca** sin acordarlo los dos:
-  - la URL del QR (`repicard.es/t/{código}`);
+  - la URL del QR (`somosrepi.com/t/{código}`);
   - la `webServiceURL` de Apple;
   - los identificadores de Apple (Pass Type ID) y Google (Issuer ID).
   

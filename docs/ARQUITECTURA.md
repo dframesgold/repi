@@ -2,7 +2,7 @@
 
 Cómo está montado Repi, qué tecnología usamos y en qué orden lo construimos. Si cambia algo importante, se actualiza este documento y se apunta en `MEMORY.md`.
 
-Última actualización: 19/12/2026
+Última actualización: 20/12/2026
 
 ---
 
@@ -12,12 +12,12 @@ Repi tiene 6 piezas, pero todas viven en **un solo proyecto de código** (una so
 
 | # | Pieza | Dirección | Quién la usa | Qué hace |
 |---|---|---|---|---|
-| 1 | **Web pública** | repicard.es | Dueños de negocios | Explica Repi, precios y "Pruébalo gratis" |
-| 2 | **Panel del negocio** | app.repicard.es | Dueño | Diseñar la tarjeta, descargar el cartel con QR, ver clientes y estadísticas, mandar mensajes, pagar |
-| 3 | **Página de alta** | repicard.es/t/{código} | Cliente final | La abre el QR del mostrador. Pide nombre y cumpleaños y muestra los botones "Añadir a Apple Wallet" y "Añadir a Google Wallet" |
-| 4 | **Escáner** | app.repicard.es/escanear/{token} | Empleados | Web en el móvil del empleado. Abre la cámara, lee la tarjeta del cliente, suma un sello o canjea el premio |
+| 1 | **Web pública** | somosrepi.com | Dueños de negocios | Explica Repi, precios y "Pruébalo gratis" |
+| 2 | **Panel del negocio** | app.somosrepi.com | Dueño | Diseñar la tarjeta, descargar el cartel con QR, ver clientes y estadísticas, mandar mensajes, pagar |
+| 3 | **Página de alta** | somosrepi.com/t/{código} | Cliente final | La abre el QR del mostrador. Pide nombre y cumpleaños y muestra los botones "Añadir a Apple Wallet" y "Añadir a Google Wallet" |
+| 4 | **Escáner** | app.somosrepi.com/escanear/{token} | Empleados | Web en el móvil del empleado. Abre la cámara, lee la tarjeta del cliente, suma un sello o canjea el premio |
 | 5 | **La tarjeta** | Apple Wallet y Google Wallet | Cliente final | La tarjeta de sellos en el móvil. Se actualiza sola y recibe avisos |
-| 6 | **Backend** | app.repicard.es/api/… | Todo lo anterior | Crea y firma tarjetas, las actualiza, manda avisos, ejecuta tareas diarias y mensuales y recibe los pagos de Stripe |
+| 6 | **Backend** | app.somosrepi.com/api/… | Todo lo anterior | Crea y firma tarjetas, las actualiza, manda avisos, ejecuta tareas diarias y mensuales y recibe los pagos de Stripe |
 
 ```mermaid
 flowchart LR
@@ -49,7 +49,7 @@ flowchart LR
 
 ### 2.1 Un cliente se apunta
 
-1. El cliente escanea con la cámara el QR del cartel → se abre `repicard.es/t/{código}`.
+1. El cliente escanea con la cámara el QR del cartel → se abre `somosrepi.com/t/{código}`.
 2. Escribe su nombre y su cumpleaños (día y mes) y marca si quiere recibir avisos y ofertas.
 3. Creamos en la base de datos el **cliente** y su **tarjeta**, con un número de serie y un código secreto.
 4. Según su móvil:
@@ -158,8 +158,8 @@ Cada negocio solo ve lo suyo. **Todas las tablas llevan `business_id`** y usamos
 
 ## 5. Direcciones que no se pueden cambiar nunca ⚠️
 
-- **`repicard.es/t/{código}`**: está impresa en los carteles de los negocios. Si cambia, todos los carteles dejan de funcionar.
-- **La URL del servicio de Apple** (`webServiceURL`, por ejemplo `https://app.repicard.es/api/apple`): va dentro de cada tarjeta ya instalada. Si cambia, esas tarjetas dejan de actualizarse.
+- **`somosrepi.com/t/{código}`**: está impresa en los carteles de los negocios. Si cambia, todos los carteles dejan de funcionar.
+- **La URL del servicio de Apple** (`webServiceURL`, por ejemplo `https://app.somosrepi.com/api/apple`): va dentro de cada tarjeta ya instalada. Si cambia, esas tarjetas dejan de actualizarse.
 - **Los identificadores de Apple y Google** (Pass Type ID e Issuer ID): no se pueden cambiar sin rehacer todas las tarjetas.
 
 ---
@@ -224,7 +224,7 @@ Los **secretos** (claves de Stripe, Supabase y Resend, certificado de Apple, JSO
 - [ ] Cuentas: GitHub (Mario invitado al repo), Vercel, Supabase, Resend, gestor de contraseñas.
 - [ ] **Pedir ya** (tardan): Apple Developer Program y cuenta de emisor en Google Pay & Wallet Console.
 - [ ] Crear el proyecto Next.js, conectarlo a Supabase y desplegarlo vacío en Vercel.
-- [ ] Apuntar los dominios a Vercel: repicard.es y app.repicard.es.
+- [ ] Apuntar el dominio a Vercel: somosrepi.com y app.somosrepi.com (el DNS está en Porkbun).
 
 ### Fase 1: Tarjeta de sellos, lo mínimo para los pilotos (semanas 2-5)
 

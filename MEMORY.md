@@ -10,22 +10,24 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 
 *Actualizar en cada sesión.*
 
-- **Fase:** 0, preparación. Todavía no hay código.
-- **Última actualización:** 19/12/2026
+- **Fase:** 0 → 1. Empezamos a programar: esqueleto del proyecto (paso 1 del plan).
+- **Última actualización:** 20/12/2026
+- **Reparto:**
+  - **Diego + IA:** desarrollo.
+  - **Mario:** redes sociales, logo y vídeos.
 - **Hecho:**
-  - idea y modelo de negocio;
-  - nombre (Repi);
-  - lista de tareas (`TODO.md`);
-  - arquitectura (`docs/ARQUITECTURA.md`);
-  - repositorio en GitHub.
-- **Siguiente:**
-  - comprar los dominios repicard.es y repicard.com;
-  - buscar la marca en TMview;
-  - invitar a Mario al repositorio;
-  - instalar Node.js en el ordenador de Mario (en el de Diego ya está: v26);
-  - pedir Apple Developer y Google Wallet;
-  - crear el proyecto Next.js.
-- **Bloqueos:** ninguno.
+  - idea, modelo de negocio y nombre (Repi);
+  - dominio **somosrepi.com** (Porkbun, con reenvío de correo);
+  - cuentas de Instagram y TikTok;
+  - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado).
+- **Siguiente (desarrollo):**
+  1. Esqueleto del proyecto Next.js (rama `feature/esqueleto`).
+  2. Cuentas: Vercel y Supabase (gratis), Apple Developer (99 €/año, a título personal de momento) y Google Pay & Wallet Console.
+  3. Prueba con Apple Wallet: una tarjeta de verdad en un iPhone que se actualiza sola.
+  4. Prueba con Google Wallet.
+  5. Escáner.
+- **Siguiente (negocio):** buscar la marca en TMview; activar la renovación automática del dominio.
+- **Bloqueos:** para probar Wallet hacen falta las cuentas de Apple Developer y Google.
 
 ---
 
@@ -57,6 +59,9 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 | 19/12/2026 | Sin apps nativas: Wallet para el cliente y web (PWA) para el escáner del empleado | Menos trabajo; no hay que publicar en tiendas |
 | 19/12/2026 | Repositorio privado en GitHub. Trabajo con ramas y Pull Requests | Colaborar entre los dos sin pisarnos |
 | 19/12/2026 | Código en inglés; documentos, textos de la app, commits y PRs en español | |
+| 20/12/2026 | **Dominio: somosrepi.com** (en lugar de repicard). Web en somosrepi.com, panel, escáner y API en app.somosrepi.com, QR en somosrepi.com/t/{código} | Comprado en Porkbun, que lleva también el DNS y el reenvío de correo |
+| 20/12/2026 | Reparto: Diego desarrolla con IA; Mario lleva redes, logo y vídeos | |
+| 20/12/2026 | Apple Developer a título personal de momento; se pasa a cuenta de empresa cuando exista la SL | No esperar a la SL para desarrollar |
 | 19/12/2026 | **Los commits van solo a nombre de quien los hace.** Sin `Co-Authored-By` de la IA ni "Generated with…". Desactivado para Claude Code en `.claude/settings.json` | Decisión de Diego |
 
 ---
@@ -64,6 +69,13 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 20/12/2026: Diego
+
+- Comprado **somosrepi.com** en Porkbun. Creados el correo (reenvío de Porkbun) y las cuentas de Instagram y TikTok.
+- Documentos cambiados de repicard a somosrepi.com: arquitectura, AGENTS, README y TODO.
+- Reparto: Mario lleva redes, logo y vídeos; Diego y la IA se ponen con el desarrollo.
+- **Siguiente:** esqueleto del proyecto Next.js y cuentas de Vercel, Supabase, Apple Developer y Google Wallet.
 
 ### 19/12/2026: Diego
 

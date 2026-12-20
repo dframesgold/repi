@@ -2,7 +2,7 @@
 
 Tarjetas de fidelización en **Apple Wallet y Google Wallet** para negocios locales. El cliente no descarga ninguna app: escanea un QR en el mostrador, añade la tarjeta a su móvil y acumula sellos en cada visita.
 
-Empezamos en Madrid. Web: **repicard.es** (en construcción).
+Empezamos en Madrid. Web: **somosrepi.com** (en construcción).
 
 ## Documentos
 

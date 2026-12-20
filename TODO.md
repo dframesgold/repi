@@ -1,19 +1,17 @@
 # To-do: Repi
 
-Última actualización: 19/12/2026
+Última actualización: 20/12/2026
 
 ---
 
 ## 1. Nombre: decidido ✅
 
-**Marca: Repi.** Dominios: **repicard.es** (principal) y **repicard.com** (redirige al .es). Igual que Bring con bringcard.com. Los dos estaban libres el 19/12/2026.
+**Marca: Repi.** **Dominio: somosrepi.com**, comprado el 20/12/2026 en Porkbun, que también lleva el DNS y el reenvío de correo. Al final no se compraron repicard.es ni repicard.com.
 
-- [ ] **Comprar hoy repicard.es y repicard.com**, los dos en el mismo sitio (por ejemplo DonDominio, que es español y vende .es y .com). Unos 25 € al año en total.
-  - Activar la **renovación automática**: si caduca, lo puede comprar otro.
-  - Ponerlos a nombre de uno de los dos (el .es pide DNI o NIE) con un email que no vayamos a perder. Cuando haya SL, cambiar el titular a la empresa.
-  - No contratar extras (hosting, correo…) todavía.
-  - Configurar repicard.com para que redirija a repicard.es.
-- **Comprobado el 19/12/2026:**
+- [x] Comprar el dominio (somosrepi.com).
+- [ ] Comprobar en Porkbun que la **renovación automática** está activada: si caduca, lo puede comprar otro.
+- [ ] Opcional: comprar también somosrepi.es (libre a 20/12/2026, unos 10 € al año) para que nadie lo use, y redirigirlo a somosrepi.com.
+- **Comprobado el 19/12/2026** (cuando el plan era repicard):
   - repicard.es y repicard.com siguen libres.
   - En TikTok están libres @repicard, @repi.card, @repicard.es y @repi_card (@repi está cogido).
   - En Instagram no se puede comprobar sin iniciar sesión: se verá al crear la cuenta.
@@ -30,7 +28,7 @@
   Comprobar sobre todo:
   - si Rappi tiene la marca en España o en la UE (tiene la tarjeta RappiCard y se opone a marcas parecidas);
   - qué tiene registrado "repi", una app de software para farmacéuticas (ActOne).
-- [ ] **Abrir @repicard en Instagram y TikTok** (o @repi.card si está cogido), aunque no publiquemos nada todavía.
+- [x] **Abrir las cuentas de Instagram y TikTok** (hecho el 20/12/2026). Mario se encarga de las redes, el logo y los vídeos.
 - [ ] **Registrar la marca "Repi" en la OEPM** en esas 3 clases si TMview sale limpio, antes de imprimir folletos: unos 300-350 € en total. La marca europea cuesta 850 € solo la primera clase, así que esa puede esperar.
 - [ ] **Al crear la SL**, la gestoría pide al Registro Mercantil Central un certificado de que el nombre está libre (unos 15-20 €). El nombre de la empresa puede ser distinto de la marca, por ejemplo "Repi Card SL".
 - Plan B si TMview sale mal: Rekku (rekku.es), Okku (okku.es) o Velto (velto.es está a la venta).
@@ -70,11 +68,12 @@ Cada negocio es el **responsable** de los datos de sus clientes. Nosotros somos 
 ## 3. Correo, web, WhatsApp Business y banco
 
 - [ ] Web sencilla mientras no tengamos la nuestra: Framer o Carrd.
-- [ ] Correo con nuestro dominio (después de comprarlo): **Google Workspace** (unos 7-8 € al mes por persona) o Zoho Mail (tiene plan gratis).
-  - Dos usuarios (el mío y mario@repicard.es) y **hola@repicard.es como grupo gratis** que llega a los dos.
+- [x] Correo con el dominio: creado el 20/12/2026 en somosrepi.com con el reenvío de correo de Porkbun.
+- [ ] Más adelante, si hace falta enviar desde @somosrepi.com con buena entregabilidad o tener Drive compartido: **Google Workspace** (unos 7-8 € al mes por persona) o Zoho Mail (tiene plan gratis).
+  - Dos usuarios (el mío y el de Mario) y **hola@somosrepi.com como grupo gratis** que llega a los dos.
   - Pasos:
-    1. Alta en workspace.google.com con el dominio repicard.es.
-    2. Verificar el dominio con el registro TXT que da Google (se pone en el panel DNS de DonDominio).
+    1. Alta en workspace.google.com con el dominio somosrepi.com.
+    2. Verificar el dominio con el registro TXT que da Google (se pone en el panel DNS de Porkbun).
     3. Poner los registros MX de Google.
     4. Poner SPF (`v=spf1 include:_spf.google.com ~all`), activar DKIM en la consola de Google y poner DMARC (`v=DMARC1; p=none`). Así los emails a negocios no caen en spam.
     5. Crear el usuario de Mario y el grupo hola@.
@@ -195,14 +194,14 @@ Si el dueño no ve que le traemos clientes, se da de baja cuando revisa gastos. 
 
 ## 10. Instagram y TikTok
 
-- [ ] **Crear las cuentas con hola@repicard.es** (después de tener el correo):
-  - **Instagram:** usuario @repicard (si está cogido, @repicard.es o @repi.card).
+- [x] **Crear las cuentas de Instagram y TikTok** (hecho el 20/12/2026). Responsable: **Mario** (redes, logo y vídeos). Revisar que estén bien configuradas:
+  - **Instagram:**
     - Pasarla a cuenta profesional → Empresa.
-    - Bio y enlace a repicard.es.
-  - **TikTok:** usuario @repicard (libre a 19/12/2026).
+    - Bio y enlace a somosrepi.com.
+  - **TikTok:**
     - Pasarla a cuenta de empresa.
     - Ojo: en las cuentas de empresa solo se puede usar música de la biblioteca comercial.
-  - Reservar también @repicard en YouTube y crear la página de LinkedIn.
+  - Reservar también el mismo usuario en YouTube y crear la página de LinkedIn.
   - Mismo usuario, foto (el logo) y bio en todas.
 - [ ] Primeros vídeos:
   1. "Montamos una startup en Madrid: día 1".
