@@ -22,16 +22,19 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado);
   - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (PR #1, fusionado en `main`);
   - **web pública** (portada de somosrepi.com) con paleta provisional (rama `feature/web-publica`);
-  - marca "repi" libre en TMview (búsqueda de Diego, 21/12/2026).
+  - marca "repi" libre en TMview (búsqueda de Diego, 21/12/2026);
+  - **Google Wallet configurado y comprobado** (ver Decisiones). Las credenciales están en `certs/` y en `.env.local` de Diego.
 - **Móviles de prueba:** hay un iPhone y un Android.
+- **Correo principal de la empresa:** ventas@somosrepi.com.
 - **Siguiente (desarrollo):**
-  1. Cuentas: Vercel y Supabase (gratis), Google Wallet (Diego, hoy) y Apple Developer (Diego, 22/12/2026).
-  2. Publicar en Vercel con somosrepi.com y conectar Supabase.
-  3. Prueba con Google Wallet.
-  4. Prueba con Apple Wallet: una tarjeta de verdad en el iPhone que se actualiza sola.
-  5. Escáner.
-- **Siguiente (negocio):** solicitar la marca REPI en la OEPM (clases 35 y 42, y la 9 si hay presupuesto); activar la renovación automática del dominio.
-- **Bloqueos:** para probar Wallet hacen falta las cuentas de Apple Developer y Google.
+  1. Cuentas: Vercel y Supabase (Diego, ahora) y Apple Developer (Diego, 22/12/2026).
+  2. Publicar en Vercel con somosrepi.com y aplicar la migración de Mario en Supabase.
+  3. Revisar y fusionar la rama de Mario `feature/nucleo-tarjeta`.
+  4. Prueba con Google Wallet en el Android, con el enlace firmado de Mario.
+  5. Prueba con Apple Wallet: una tarjeta de verdad en el iPhone que se actualiza sola.
+  6. Escáner.
+- **Siguiente (negocio):** activar la renovación automática del dominio. La marca queda aplazada.
+- **Bloqueos:** Apple Developer (se paga el 22/12/2026).
 
 ---
 
@@ -66,6 +69,9 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 | 20/12/2026 | **Dominio: somosrepi.com** (en lugar de repicard). Web en somosrepi.com, panel, escáner y API en app.somosrepi.com, QR en somosrepi.com/t/{código} | Comprado en Porkbun, que lleva también el DNS y el reenvío de correo |
 | 20/12/2026 | Reparto: Diego desarrolla con IA; Mario lleva redes, logo y vídeos | |
 | 20/12/2026 | Apple Developer a título personal de momento; se pasa a cuenta de empresa cuando exista la SL | No esperar a la SL para desarrollar |
+| 21/12/2026 | **Google Wallet:** Issuer ID **3388000000023272516** (no se cambia nunca); proyecto de Google Cloud `repi-518418`; cuenta de servicio `repi-wallet@repi-518418.iam.gserviceaccount.com` con acceso Developer | Configurado por Diego y comprobado con la API (responde 200) |
+| 21/12/2026 | **Marca aplazada:** no se registra en la OEPM hasta ver que el negocio funciona | Ahorrar ~300 € al principio. Riesgo asumido: otro podría solicitarla antes |
+| 21/12/2026 | Correo principal de la empresa: **ventas@somosrepi.com** (botones de la web) | |
 | 19/12/2026 | **Los commits van solo a nombre de quien los hace.** Sin `Co-Authored-By` de la IA ni "Generated with…". Desactivado para Claude Code en `.claude/settings.json` | Decisión de Diego |
 
 ---
@@ -80,13 +86,18 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - **Web pública** (rama `feature/web-publica`):
   - portada de somosrepi.com, pensada primero para el móvil: portada con la tarjeta de ejemplo en el Wallet, cómo funciona, funciones, sectores, oferta (primer mes gratis, precio especial para los 20 primeros) y preguntas frecuentes;
   - **paleta provisional** en `src/app/globals.css` (rojo sello, crema, negro tinta y mostaza), para cambiarla cuando Mario tenga el logo;
-  - correo de contacto en `src/lib/site.ts` (hola@somosrepi.com; comprobar que existe).
+  - correo de contacto en `src/lib/site.ts`: **ventas@somosrepi.com**, el correo principal de la empresa.
   
   Mario había empezado otra web por su lado: se decidirá cuál se queda.
-- Marca "repi" libre en TMview. Apuntados en `TODO.md` los pasos para solicitarla en la OEPM.
-- Apuntados en `TODO.md` los pasos exactos de Google Wallet: cuenta de emisor, Google Cloud, cuenta de servicio, Users con acceso Developer y cuentas de prueba.
+- Marca "repi" libre en TMview. Los pasos para solicitarla en la OEPM están en `TODO.md`, pero **queda aplazada** hasta ver que el negocio funciona.
+- **Google Wallet configurado por Diego:** emisor, proyecto de Cloud, cuenta de servicio con acceso Developer y su Gmail personal como Developer para probar.
+  - Comprobado desde el ordenador de Diego: Google da el token y la Wallet API responde 200 (todavía sin clases).
+  - Credenciales en `certs/` (no se sube) y en `.env.local` (`GOOGLE_WALLET_ISSUER_ID` y `GOOGLE_SERVICE_ACCOUNT_JSON_BASE64`).
+  - Falta añadir como cuenta de prueba la del Android, si no es la Gmail de Diego.
+- La carpeta del proyecto en el ordenador de Diego ahora se llama `Repi` (antes `Bakku`).
+- Rama de Mario `feature/nucleo-tarjeta` vista: esquema de Supabase con RLS, lógica de sellos, tarjeta de Google con enlace firmado y `pass.json` de Apple, con pruebas. Pendiente de PR y revisión.
 - Quitado el pacto de socios de las tareas (decisión de Diego).
-- **Siguiente:** Diego crea las cuentas de Google Wallet (hoy) y Apple Developer (22/12/2026); publicar la web en Vercel.
+- **Siguiente:** Diego crea las cuentas de Vercel y Supabase (hoy) y Apple Developer (22/12/2026); publicar la web en Vercel.
 
 ### 20/12/2026: Diego
 

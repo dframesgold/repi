@@ -2,7 +2,7 @@
 export const site = {
   name: "Repi",
   url: "https://somosrepi.com",
-  contactEmail: "hola@somosrepi.com",
+  contactEmail: "ventas@somosrepi.com",
 };
 
 export const contactHref = `mailto:${site.contactEmail}?subject=${encodeURIComponent(

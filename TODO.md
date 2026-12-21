@@ -29,7 +29,7 @@
   - si Rappi tiene la marca en España o en la UE (tiene la tarjeta RappiCard y se opone a marcas parecidas);
   - qué tiene registrado "repi", una app de software para farmacéuticas (ActOne).
 - [x] **Abrir las cuentas de Instagram y TikTok** (hecho el 20/12/2026). Mario se encarga de las redes, el logo y los vídeos.
-- [ ] **Registrar la marca "Repi" en la OEPM.** Que esté libre no la reserva: es de quien la solicita primero.
+- [ ] **APLAZADO (21/12/2026): registrar la marca "Repi" en la OEPM** cuando veamos que el negocio funciona. Ojo: que esté libre no la reserva, es de quien la solicita primero.
   - Cuándo: antes de que Mario publique mucho con el nombre y antes de imprimir folletos.
   - Dónde: sede electrónica de la OEPM (sede.oepm.gob.es) → Marcas → solicitud de marca. Hace falta identificarse con certificado digital, DNIe o Cl@ve.
   - Qué pedir:
@@ -87,7 +87,7 @@ Cada negocio es el **responsable** de los datos de sus clientes. Nosotros somos 
 - [ ] Web sencilla mientras no tengamos la nuestra: Framer o Carrd.
 - [x] Correo con el dominio: creado el 20/12/2026 en somosrepi.com con el reenvío de correo de Porkbun.
 - [ ] Más adelante, si hace falta enviar desde @somosrepi.com con buena entregabilidad o tener Drive compartido: **Google Workspace** (unos 7-8 € al mes por persona) o Zoho Mail (tiene plan gratis).
-  - Dos usuarios (el mío y el de Mario) y **hola@somosrepi.com como grupo gratis** que llega a los dos.
+  - Dos usuarios (el mío y el de Mario) y **ventas@somosrepi.com** (el correo principal) como grupo gratis que llega a los dos.
   - Pasos:
     1. Alta en workspace.google.com con el dominio somosrepi.com.
     2. Verificar el dominio con el registro TXT que da Google (se pone en el panel DNS de Porkbun).
@@ -167,20 +167,20 @@ Durante el mes de prueba gratis **no hace falta nada**, porque no facturamos. Ha
 
 **Google (gratis):**
 
-- [ ] Crear una **cuenta de Google con el correo de la empresa** (accounts.google.com → Crear cuenta → "Usar mi dirección de correo actual"), para que sea de Repi y no personal.
-- [ ] **Cuenta de emisor** (pay.google.com/business/console, con la cuenta de Google de la empresa):
+- [x] Crear una **cuenta de Google con el correo de la empresa** (accounts.google.com → Crear cuenta → "Usar mi dirección de correo actual"), para que sea de Repi y no personal.
+- [x] **Cuenta de emisor** (pay.google.com/business/console, con la cuenta de Google de la empresa):
   1. Rellenar el nombre público del negocio (**Repi**) y aceptar las condiciones.
   2. En la tarjeta "Google Wallet API": **Create a pass** → **Build your first pass** → aceptar las condiciones de la Google Wallet API.
   3. Apuntar el **Issuer ID** (un número largo que sale en la página de la Google Wallet API). No es secreto, pero no se cambia nunca.
-- [ ] **Google Cloud** (console.cloud.google.com, con la misma cuenta):
+- [x] **Google Cloud** (console.cloud.google.com, con la misma cuenta):
   1. Crear un proyecto llamado `repi`.
   2. APIs y servicios → Biblioteca → buscar "Google Wallet API" → **Habilitar**.
   3. IAM y administración → Cuentas de servicio → **Crear cuenta de servicio** (nombre `repi-wallet`, sin roles) → Listo.
   4. Abrir esa cuenta → pestaña Claves → Agregar clave → Crear clave nueva → **JSON**. Se descarga un archivo.
      - ⚠️ Es una clave secreta. Guardarla en el gestor de contraseñas y en la carpeta `certs/` del proyecto, que no se sube a GitHub. Nunca por chat ni por email.
   5. Copiar el email de la cuenta de servicio (acaba en `@...iam.gserviceaccount.com`).
-- [ ] **Autorizar la cuenta de servicio**: en la Pay & Wallet Console → **Users** → invitar ese email con acceso **Developer**.
-- [ ] **Cuentas de prueba**: Google Wallet API → **Manage** → **Set up test accounts** → añadir la cuenta de Google del móvil Android → Update testers.
+- [x] **Autorizar la cuenta de servicio**: en la Pay & Wallet Console → **Users** → invitar ese email con acceso **Developer**.
+- [ ] **Cuentas de prueba** (pendiente: añadir la cuenta del Android cuando lo tengamos; tu Gmail personal ya puede probar porque es Developer): Google Wallet API → **Manage** → **Set up test accounts** → añadir la cuenta de Google del móvil Android → Update testers.
   - Mientras estemos en modo prueba, solo esas cuentas (y los admins y developers) pueden guardar tarjetas, y salen con "[TEST ONLY]".
 - [ ] (Juntos) Crear la tarjeta de fidelización y probarla en el Android.
 - [ ] **Pedir acceso de publicación.** Google lo revisa y, hasta que lo aprueba, los clientes reales no pueden añadir la tarjeta.
