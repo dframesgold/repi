@@ -28,6 +28,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   4. Prueba con Google Wallet.
   5. Escáner.
 - **Siguiente (negocio):** buscar la marca en TMview; activar la renovación automática del dominio.
+- **Rama `feature/nucleo-tarjeta`** (Mario): esquema de Supabase con RLS, lógica de sellos y constructores de tarjetas de Google y Apple, con pruebas. Pendiente de revisión de Diego.
 - **Bloqueos:** para probar Wallet hacen falta las cuentas de Apple Developer y Google.
 
 ---
@@ -70,6 +71,17 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 21/12/2026: Mario (con Claude)
+
+- Rama `feature/nucleo-tarjeta`, desde `main`. **No toca la web ni el panel** (esos siguen en `codex/repi-web-panel`).
+- **Base de datos:** `supabase/migrations/20261221000000_initial_schema.sql` con las 10 tablas de `docs/ARQUITECTURA.md` (sección 4), RLS en todas, funciones `is_business_member` e `is_business_owner`, y triggers que comprueban que el `business_id` cuadra con el de la tarjeta. Los miembros solo **leen** clientes, tarjetas e historial: sellos y canjes los escribe el servidor, para que las reglas antitrampas estén en un único sitio. Sin probar contra Supabase todavía (no hay cuenta).
+- **Lógica de sellos** en `src/lib/stamps/rules.ts`: sumar sello con tiempo mínimo entre sellos, premio al completar (la tarjeta vuelve a 0 y suma un premio), canjear y texto de progreso. Funciones puras, sin base de datos.
+- **Google Wallet** en `src/lib/wallet/google/loyalty.ts`: clase por negocio, objeto por cliente y enlace "Guardar en Google Wallet" firmado (JWT RS256 con `node:crypto`, sin dependencias nuevas). Falta la API para actualizar los sellos después.
+- **Apple Wallet** en `src/lib/wallet/apple/pass-json.ts`: el `pass.json` (storeCard con QR, sellos, premio y campo de mensajes). Falta firmar el `.pkpass` (passkit-generator + certificado) y el servicio web.
+- **Pruebas:** `npm test` (11 pruebas con el runner de Node, sin dependencias). Añadido a `npm run check` y a GitHub Actions. Para que TypeScript acepte importar `./rules.ts` se activó `allowImportingTsExtensions` en `tsconfig.json`.
+- Lint y tipos pasan. `npm run build` solo falla sin internet por las fuentes de Google (no es de esta rama).
+- **Siguiente:** cuando Diego tenga la cuenta de Supabase, aplicar la migración y probar RLS con dos negocios. Con la cuenta de Google Wallet, crear la cuenta de servicio y probar el enlace en el Android. Con Apple Developer, firmar el primer `.pkpass`.
 
 ### 20/12/2026: Diego
 
