@@ -10,7 +10,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 
 *Actualizar en cada sesión.*
 
-- **Fase:** 0 → 1. Web y panel de prueba en revisión.
+- **Fase:** 0 → 1. Web y panel con Supabase en revisión.
 - **Última actualización:** 21/12/2026
 - **Reparto:**
   - **Diego + IA:** desarrollo.
@@ -21,14 +21,14 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   - cuentas de Instagram y TikTok;
   - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado);
   - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (PR #1, fusionado en `main`);
-  - **web y panel** en la rama `codex/repi-web-panel`, basada en `feature/web-publica`. Portada con simulador y panel local de prueba sin datos reales;
+  - **web y panel** en `codex/repi-panel-supabase`. Acceso al panel con Supabase y demo independiente.
   - marca "repi" libre en TMview (búsqueda de Diego, 21/12/2026);
   - **Google Wallet configurado y comprobado** (ver Decisiones). Las credenciales están en `certs/` y en `.env.local` de Diego.
 - **Móviles de prueba:** hay un iPhone y un Android.
 - **Correo principal de la empresa:** ventas@somosrepi.com.
 - **Siguiente (desarrollo):**
-  1. Cuentas: **Vercel (Diego)**, **Supabase (Mario, ver pasos en `TODO.md`)** y Apple Developer (Diego, 22/12/2026). PR #2 (web) fusionado en `main`. La web de Mario está en `codex/repi-web-panel`: se compara con la de `main` en la vista previa de Vercel antes de decidir.
-  2. Publicar en Vercel con somosrepi.com y aplicar la migración de Mario en Supabase.
+  1. Cuentas: **Vercel (Diego)**, **Supabase (creado en Frankfurt)** y Apple Developer (Diego, 22/12/2026). PR #2 (web) fusionado en `main`. La web de Mario con panel conectado está en `codex/repi-panel-supabase`: se compara con la de `main` en la vista previa de Vercel antes de decidir.
+  2. Configurar las dos variables públicas en Vercel, revisar las redirecciones de Auth y probar el alta por correo.
   3. Revisar y fusionar la rama de Mario `feature/nucleo-tarjeta`.
   4. Prueba con Google Wallet en el Android, con el enlace firmado de Mario.
   5. Prueba con Apple Wallet: una tarjeta de verdad en el iPhone que se actualiza sola.
@@ -79,6 +79,14 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 21/12/2026 · Mario · Panel conectado
+
+- Creada la organización gratuita Repi y el proyecto en Frankfurt. Aplicadas la migración inicial de `feature/nucleo-tarjeta` sin cambios y la del panel.
+- Probado el aislamiento de dos negocios con RLS. Comprobados el inicio y cierre de sesión, el alta de un negocio, la edición de la tarjeta, el alta de cliente y el sellado con un usuario temporal ya retirado.
+- `/panel` usa Supabase. `/panel/demo` conserva la simulación local. Las tarjetas del panel son web, sin emisión de pases Wallet.
+- Actualizados el avatar y la biografía de Instagram. La comunicación pública ofrece diseños para toda España.
+- Pendiente de revisión con Diego, configuración de Vercel y verificación del correo de alta en el dominio definitivo.
 
 ### 21/12/2026: Mario
 

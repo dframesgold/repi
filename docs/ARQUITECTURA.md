@@ -154,6 +154,17 @@ Cada negocio solo ve lo suyo. **Todas las tablas llevan `business_id`** y usamos
 | `messages` | Mensajes enviados (manuales o automáticos): texto, tipo, grupo de destino, fecha |
 | `message_deliveries` | A qué tarjeta llegó cada mensaje y cuándo. Sirve para medir quién volvió |
 
+### Acceso al panel y puesta en marcha
+
+El panel `/panel` utiliza Supabase Auth con correo y contraseña. Al entrar por primera vez, el usuario crea un negocio y queda como propietario. La demo `/panel/demo` está separada y nunca sincroniza sus datos. Las tarjetas nuevas se registran como web, sin emisión de pases.
+
+En el proyecto Repi de Frankfurt ya se aplicaron las dos migraciones de `supabase/migrations`. La primera coincide con la de la rama del núcleo. No volver a aplicarla a mano. La prueba `supabase/tests/panel.sql` comprueba RLS con dos negocios y revierte los datos creados.
+
+- En Vercel, definir `NEXT_PUBLIC_SUPABASE_URL` con la URL del proyecto y `NEXT_PUBLIC_SUPABASE_ANON_KEY` con la **clave publicable**. Volver a desplegar tras configurarlas. El panel no necesita claves secretas.
+- En Supabase Auth, configurar el dominio definitivo y permitir la URL exacta de retorno terminada en `/panel`. Comprobar el correo de confirmación y el acceso antes de invitar negocios.
+- `panel_read` usa RLS. `panel_write` comprueba la pertenencia y el rol y ejecuta los cambios en una transacción. En el sellado bloquea la tarjeta, valida la versión y respeta el intervalo mínimo, de 120 minutos por defecto. Los canjes se descuentan de los premios disponibles.
+- El resumen se actualiza al guardar y al pulsar «Actualizar». Para el piloto se carga el historial del negocio completo.
+
 ---
 
 ## 5. Direcciones que no se pueden cambiar nunca ⚠️

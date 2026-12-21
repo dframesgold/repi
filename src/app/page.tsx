@@ -390,8 +390,8 @@ export default function Home() {
             <details>
               <summary>¿Ya puedo usar Repi en mi negocio?</summary>
               <p>
-                Estamos preparando el piloto en Madrid. De momento puedes probar
-                los sellos y el canje en el simulador y{" "}
+                Preparamos diseños para toda España. Ya puedes probar los sellos
+                y el canje en el simulador y{" "}
                 <a href="#contacto">pedir una demo personalizada</a>. El QR de
                 portada es una animación y no emite tarjetas reales.
               </p>
@@ -411,9 +411,9 @@ export default function Home() {
           </div>
           <div>
             <p>
-              Estamos preparando el piloto de Repi en Madrid. Cuéntanos cómo se
-              llama tu negocio y qué premio tienes en mente. Te enseñaremos cómo
-              quedaría tu tarjeta.
+              Trabajamos con negocios de toda España. Cuéntanos cómo se llama tu
+              negocio y qué premio tienes en mente. Te enseñaremos cómo quedaría
+              tu tarjeta.
             </p>
             <a
               className="button primary"
@@ -439,6 +439,9 @@ export default function Home() {
           Repi
         </a>
         <Link href="/panel" prefetch={false}>
+          Entrar al panel
+        </Link>
+        <Link href="/panel/demo" prefetch={false}>
           Ver panel de prueba{" "}
           <svg>
             <use href="#arrow" />

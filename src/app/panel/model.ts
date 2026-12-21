@@ -15,14 +15,16 @@ export type Program = {
   goal: number;
 };
 export type Customer = {
-  id: number;
+  id: number | string;
+  version?: string;
+  rewards?: number;
   name: string;
   stamps: number;
   last: number;
 };
 export type Entry = {
   at: number;
-  customer: number;
+  customer: number | string;
   kind: "stamp" | "reward" | "join";
   detail?: string;
 };
@@ -103,7 +105,7 @@ export function sample(now: number): Demo {
 
 export function record(
   data: Demo,
-  id: number,
+  id: number | string,
   kind: "stamp" | "reward",
   now: number,
 ): Demo {

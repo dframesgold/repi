@@ -246,7 +246,7 @@ export function mountLanding(root, state, signal) {
 
     $("#wallet").style.setProperty("--card", color);
     const message =
-      "¡Hola, Repi! Me interesa el piloto en Madrid." +
+      "¡Hola, Repi! Quiero probar la tarjeta en mi negocio." +
       (custom.value.trim() ? " Mi negocio se llama " + label + "." : "") +
       " Me gustaría ver una demo personalizada.\n\nEl premio que tengo en mente es ";
     $("#mail").href =

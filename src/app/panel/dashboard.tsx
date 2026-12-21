@@ -14,6 +14,7 @@ import {
   LayoutDashboard,
   Minus,
   Plus,
+  LogOut,
   RotateCcw,
   Scissors,
   Search,
@@ -34,6 +35,7 @@ import {
   type Program,
   type Customer,
 } from "./model";
+import type { Connection, Change } from "./access";
 import s from "./panel.module.css";
 
 const sections = ["Resumen", "Clientes", "Mi tarjeta", "Actividad"];
@@ -265,7 +267,10 @@ function when(at: number, now: number) {
     })
   );
 }
-export default function Dashboard() {
+export default function Dashboard({ remote }: { remote?: Connection }) {
+  const [saving, setSaving] = useState(false);
+  const [syncError, setSyncError] = useState("");
+  const pending = useRef(false);
   const [store, setStore] = useState<{ data: Demo; now: number } | null>(null);
   const [warning, setWarning] = useState(false);
   const [tab, setTab] = useState(0);
@@ -282,13 +287,14 @@ export default function Dashboard() {
     const load = () => {
       const now = Date.now();
       try {
-        setStore({ data: readDemo(now), now });
+        setStore({ data: remote ? remote.initial : readDemo(now), now });
       } catch {
         setWarning(true);
         setStore({ data: sample(now), now });
       }
     };
     load();
+    if (remote) return;
     const sync = (event: StorageEvent) => {
       if (event.key === key) {
         load();
@@ -298,7 +304,7 @@ export default function Dashboard() {
     };
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
-  }, []);
+  }, [remote]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(""), 3000);
@@ -308,14 +314,16 @@ export default function Dashboard() {
   const { data, now } = store;
   const { program, customers, log } = data;
   const card = draft ?? program;
+  const readyToRedeem = (c: Customer) =>
+    remote ? (c.rewards ?? 0) > 0 : c.stamps >= program.goal;
   const sorted = [...customers].sort((a, b) => b.last - a.last);
   const matches = sorted.filter(
     (c) =>
       normalize(c.name).includes(normalize(query)) &&
       (filter === "all" ||
         (filter === "ready"
-          ? c.stamps >= program.goal
-          : c.stamps === program.goal - 1)),
+          ? readyToRedeem(c)
+          : !readyToRedeem(c) && c.stamps === program.goal - 1)),
   );
   const changed = JSON.stringify(card) !== JSON.stringify(program);
   function go(next: number) {
@@ -334,13 +342,33 @@ export default function Dashboard() {
     setPopup(null);
     window.scrollTo(0, 0);
   }
-  function commit(next: Demo, message: string) {
-    try {
-      localStorage.setItem(key, JSON.stringify(next));
-      setWarning(false);
-    } catch {
-      setWarning(true);
-    }
+  async function commit(next: Demo, message: string, change?: Change) {
+    if (pending.current) return;
+    setSyncError("");
+    if (remote) {
+      if (!change) return;
+      pending.current = true;
+      setSaving(true);
+      try {
+        next = await remote.save(change);
+      } catch (e) {
+        setSyncError(
+          e instanceof Error
+            ? e.message
+            : "Recarga la página para comprobar el cambio.",
+        );
+        return;
+      } finally {
+        pending.current = false;
+        setSaving(false);
+      }
+    } else
+      try {
+        localStorage.setItem(key, JSON.stringify(next));
+        setWarning(false);
+      } catch {
+        setWarning(true);
+      }
     setStore({ data: next, now: Date.now() });
     setToast(message);
     setPopup(null);
@@ -349,7 +377,7 @@ export default function Dashboard() {
   }
   function choose(client: Customer) {
     setSelected(client);
-    setPopup(client.stamps >= program.goal ? "reward" : "stamp");
+    setPopup(readyToRedeem(client) ? "reward" : "stamp");
   }
   function newClient() {
     setError("");
@@ -360,14 +388,14 @@ export default function Dashboard() {
   }
   function add(name: string) {
     if (!name) {
-      setError("Escribe un nombre ficticio.");
+      setError("Escribe un nombre.");
       return;
     }
     if (customers.some((c) => normalize(name) === normalize(c.name))) {
       setError("Ya existe ese nombre. Añade una inicial para distinguirlo.");
       return;
     }
-    const id = Math.max(-1, ...customers.map((c) => c.id)) + 1,
+    const id = customers.length,
       at = Date.now();
     commit(
       {
@@ -375,13 +403,14 @@ export default function Dashboard() {
         customers: [...customers, { id, name, stamps: 0, last: at }],
         log: [{ kind: "join", customer: id, at }, ...log],
       },
-      "Cliente de prueba creado",
+      remote ? "Cliente creado" : "Cliente de prueba creado",
+      { action: "join", payload: { name } },
     );
     setQuery("");
     setFilter("all");
   }
   return (
-    <div className={s.shell}>
+    <div className={s.shell} aria-busy={saving}>
       <header className={s.top}>
         <div className={s.nav}>
           <Link className={s.logo} href="/" aria-label="Ir a Repi">
@@ -406,14 +435,29 @@ export default function Dashboard() {
             })}
           </nav>
           <div className={s.demo}>
-            <span>Modo demo</span>
-            <button
-              aria-label="Restablecer demo"
-              title="Restablecer demo"
-              onClick={() => setPopup("reset")}
-            >
-              <RotateCcw size={17} />
-            </button>
+            {remote ? (
+              <>
+                <span>Mi negocio</span>
+                <button
+                  aria-label="Cerrar sesión"
+                  title="Cerrar sesión"
+                  onClick={remote.exit}
+                >
+                  <LogOut size={18} />
+                </button>
+              </>
+            ) : (
+              <>
+                <span>Modo demo</span>
+                <button
+                  aria-label="Restablecer demo"
+                  title="Restablecer demo"
+                  onClick={() => setPopup("reset")}
+                >
+                  <RotateCcw size={17} />
+                </button>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -450,6 +494,11 @@ export default function Dashboard() {
             </button>
           ) : null}
         </div>
+        {!popup && syncError && (
+          <p role="alert" className={s.issue}>
+            {syncError}
+          </p>
+        )}
         {warning && (
           <p role="alert">
             No se puede usar el almacenamiento local. Los cambios pueden
@@ -496,7 +545,7 @@ export default function Dashboard() {
               <span>Acción</span>
             </div>
             {(tab === 0 ? sorted.slice(0, 5) : matches).map((c) => {
-              const ready = c.stamps >= program.goal;
+              const ready = readyToRedeem(c);
               return (
                 <div key={c.id} className={s.client}>
                   <div className={s.person}>
@@ -510,7 +559,9 @@ export default function Dashboard() {
                       max={program.goal}
                       aria-label={"Sellos de " + c.name}
                     />
-                    {c.stamps} / {program.goal}
+                    {remote && ready
+                      ? c.rewards + " 🎁"
+                      : c.stamps + " / " + program.goal}
                   </div>
                   <button
                     className={ready ? s.redeem : s.add}
@@ -522,7 +573,14 @@ export default function Dashboard() {
                 </div>
               );
             })}
-            {!matches.length && tab === 1 && (
+            {!customers.length && (
+              <p className={s.empty}>
+                <button className={s.text} onClick={newClient}>
+                  Añadir el primer cliente
+                </button>
+              </p>
+            )}
+            {customers.length > 0 && !matches.length && tab === 1 && (
               <p className={s.empty}>
                 No hay clientes con esos filtros.{" "}
                 <button className={s.text} onClick={() => navigate(1)}>
@@ -548,6 +606,7 @@ export default function Dashboard() {
                     },
                   },
                   "Tarjeta guardada",
+                  { action: "edit", payload: card },
                 );
               }}
             >
@@ -594,7 +653,8 @@ export default function Dashboard() {
               {program.goal !== card.goal && (
                 <p>
                   Al guardar, el nuevo objetivo se aplica a todos. Se mantienen
-                  los sellos acumulados y se recalculan los premios disponibles.
+                  los sellos acumulados. Los premios ganados se conservan en el
+                  panel conectado.
                 </p>
               )}
               <fieldset>
@@ -634,7 +694,10 @@ export default function Dashboard() {
                 <button
                   className={s.primary}
                   disabled={
-                    !changed || !card.name.trim() || !card.reward.trim()
+                    saving ||
+                    !changed ||
+                    !card.name.trim() ||
+                    !card.reward.trim()
                   }
                 >
                   Guardar cambios
@@ -658,6 +721,11 @@ export default function Dashboard() {
         )}
         {tab === 3 && (
           <section className={s.list}>
+            {!log.length && (
+              <p className={s.empty}>
+                Aquí verás las altas, los sellos y los canjes.
+              </p>
+            )}
             {log.map((entry, i) => (
               <div key={i} className={s.event}>
                 {entry.kind === "reward" ? (
@@ -678,10 +746,21 @@ export default function Dashboard() {
             ))}
           </section>
         )}
-        <p className={s.note}>
-          Solo datos ficticios. Los cambios se guardan en este navegador.{" "}
-          <button onClick={() => setPopup("reset")}>Restablecer demo</button>
-        </p>
+        {remote ? (
+          <p className={s.note}>
+            Datos del negocio ·{" "}
+            <button onClick={() => window.location.reload()}>Actualizar</button>{" "}
+            {remote.switchShop && (
+              <button onClick={remote.switchShop}>Cambiar de negocio</button>
+            )}{" "}
+            · <button onClick={remote.exit}>Cerrar sesión</button>
+          </p>
+        ) : (
+          <p className={s.note}>
+            Solo datos ficticios. Los cambios se guardan en este navegador.{" "}
+            <button onClick={() => setPopup("reset")}>Restablecer demo</button>
+          </p>
+        )}
       </main>
       {toast && (
         <div className={s.toast} role="status">
@@ -691,18 +770,28 @@ export default function Dashboard() {
       )}
       {popup && (
         <Dialog
-          close={() => setPopup(null)}
+          close={() => {
+            if (!saving) {
+              setSyncError("");
+              setPopup(null);
+            }
+          }}
           title={
             {
               pick: "Registrar visita",
               reward: "Canjear premio",
               stamp: "Añadir sello",
-              new: "Nuevo cliente de prueba",
+              new: remote ? "Nuevo cliente" : "Nuevo cliente de prueba",
               reset: "Restablecer demo",
               discard: "Cambios sin guardar",
             }[popup]
           }
         >
+          {syncError && (
+            <p role="alert" className={s.issue}>
+              {syncError}
+            </p>
+          )}
           {popup === "pick" && (
             <>
               <input
@@ -720,7 +809,7 @@ export default function Dashboard() {
                     <button key={c.id} onClick={() => choose(c)}>
                       {c.name}
                       <span>
-                        {c.stamps >= program.goal
+                        {readyToRedeem(c)
                           ? "Premio disponible"
                           : c.stamps + " / " + program.goal}
                       </span>
@@ -732,7 +821,7 @@ export default function Dashboard() {
                 ) && <p>Sin resultados.</p>}
               </div>
               <button className={s.text} onClick={newClient}>
-                + Nuevo cliente de prueba
+                + Nuevo cliente{!remote && " de prueba"}
               </button>
             </>
           )}
@@ -748,7 +837,7 @@ export default function Dashboard() {
               }}
             >
               <label>
-                Nombre ficticio
+                {remote ? "Nombre del cliente" : "Nombre ficticio"}
                 <input
                   autoFocus
                   required
@@ -759,7 +848,9 @@ export default function Dashboard() {
                 />
               </label>
               {error && <p role="alert">{error}</p>}
-              <button className={s.primary}>Crear cliente</button>
+              <button className={s.primary} disabled={saving}>
+                Crear cliente
+              </button>
             </form>
           )}
           {(popup === "stamp" || popup === "reward") && selected && (
@@ -770,11 +861,16 @@ export default function Dashboard() {
               </p>
               <p>
                 {popup === "reward"
-                  ? "Entrega «" +
-                    program.reward +
-                    "». Se descontarán " +
-                    program.goal +
-                    " sellos."
+                  ? remote
+                    ? "Entrega «" +
+                      program.reward +
+                      "». Premios disponibles: " +
+                      selected.rewards
+                    : "Entrega «" +
+                      program.reward +
+                      "». Se descontarán " +
+                      program.goal +
+                      " sellos."
                   : selected.stamps + 1 === program.goal
                     ? "Con este sello gana «" + program.reward + "»."
                     : "La tarjeta pasará a tener " +
@@ -783,10 +879,22 @@ export default function Dashboard() {
               </p>
               <button
                 className={s.primary}
+                disabled={saving}
                 onClick={() =>
                   commit(
-                    record(data, selected.id, popup, Date.now()),
+                    remote
+                      ? data
+                      : record(data, selected.id, popup, Date.now()),
                     titles[popup] + " · " + selected.name,
+                    {
+                      action: popup,
+                      payload: {
+                        id: selected.id,
+                        version: selected.version,
+                        goal: program.goal,
+                        reward: program.reward,
+                      },
+                    },
                   )
                 }
               >
