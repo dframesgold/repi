@@ -84,7 +84,10 @@ Cada negocio es el **responsable** de los datos de sus clientes. Nosotros somos 
 
 ## 3. Correo, web, WhatsApp Business y banco
 
-- [ ] Web sencilla mientras no tengamos la nuestra: Framer o Carrd.
+- [x] Preparar la web de Repi con demo y calculadora en Next.js.
+- [x] Prototipo de panel con clientes ficticios, tarjeta, sellos, canjes y estadísticas locales.
+- [ ] Verificar el buzón ventas@somosrepi.com antes de publicar y revisar el piloto.
+- [ ] Conectar el panel con autenticación y Supabase con aislamiento por negocio.
 - [x] Correo con el dominio: creado el 20/12/2026 en somosrepi.com con el reenvío de correo de Porkbun.
 - [ ] Más adelante, si hace falta enviar desde @somosrepi.com con buena entregabilidad o tener Drive compartido: **Google Workspace** (unos 7-8 € al mes por persona) o Zoho Mail (tiene plan gratis).
   - Dos usuarios (el mío y el de Mario) y **ventas@somosrepi.com** (el correo principal) como grupo gratis que llega a los dos.

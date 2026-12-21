@@ -10,7 +10,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 
 *Actualizar en cada sesión.*
 
-- **Fase:** 0 → 1. Empezamos a programar: esqueleto del proyecto (paso 1 del plan).
+- **Fase:** 0 → 1. Web y panel de prueba en revisión.
 - **Última actualización:** 21/12/2026
 - **Reparto:**
   - **Diego + IA:** desarrollo.
@@ -21,7 +21,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   - cuentas de Instagram y TikTok;
   - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado);
   - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (PR #1, fusionado en `main`);
-  - **web pública** (portada de somosrepi.com) con paleta provisional (rama `feature/web-publica`);
+  - **web y panel** en la rama `codex/repi-web-panel`, basada en `feature/web-publica`. Portada con simulador y panel local de prueba sin datos reales;
   - marca "repi" libre en TMview (búsqueda de Diego, 21/12/2026);
   - **Google Wallet configurado y comprobado** (ver Decisiones). Las credenciales están en `certs/` y en `.env.local` de Diego.
 - **Móviles de prueba:** hay un iPhone y un Android.
@@ -79,6 +79,13 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 21/12/2026: Mario
+
+- Integrada la portada con el símbolo de Repi, QR 3D con Three.js, simulador de sellos y calculadora. Contacto de prueba por correo a ventas@somosrepi.com, pendiente de verificar el reenvío.
+- Panel en /panel con ejemplos, editor de tarjeta, clientes, sellos, canjes e historial. Los cambios se guardan en localStorage solo para la demo. No introducir datos reales.
+- Se conservan las rutas del alta y del escáner. Sin publicación ni cambios de infraestructura.
+- Siguiente paso: revisar con Diego, conectar autenticación y datos por negocio en Supabase con RLS y probar Wallet.
 
 ### 21/12/2026: Diego
 
