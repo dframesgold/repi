@@ -27,7 +27,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - **Móviles de prueba:** hay un iPhone y un Android.
 - **Correo principal de la empresa:** ventas@somosrepi.com.
 - **Siguiente (desarrollo):**
-  1. Cuentas: Vercel y Supabase (Diego, ahora) y Apple Developer (Diego, 22/12/2026).
+  1. Cuentas: **Vercel (Diego)**, **Supabase (Mario, ver pasos en `TODO.md`)** y Apple Developer (Diego, 22/12/2026). PR #2 (web) fusionado en `main`. La web de Mario está en `codex/repi-web-panel`: se compara con la de `main` en la vista previa de Vercel antes de decidir.
   2. Publicar en Vercel con somosrepi.com y aplicar la migración de Mario en Supabase.
   3. Revisar y fusionar la rama de Mario `feature/nucleo-tarjeta`.
   4. Prueba con Google Wallet en el Android, con el enlace firmado de Mario.

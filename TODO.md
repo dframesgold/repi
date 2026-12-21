@@ -54,8 +54,21 @@
 - [x] Crear el repositorio en GitHub con TODO, MEMORY y la arquitectura.
 - [x] Invitar a Mario al repositorio.
 - [x] Instalar Node.js, GitHub CLI y git en el ordenador de Diego. (Mario lo hará cuando programe.)
-- [ ] **Vercel:** vercel.com/signup → "Continue with GitHub" (dframesgold) → plan Hobby (gratis).
-- [ ] **Supabase:** supabase.com → entrar con GitHub → New project → nombre `repi`, región **Central EU (Frankfurt)**. Guardar la contraseña de la base de datos en el gestor de contraseñas.
+- [ ] **Vercel (Diego):** vercel.com/signup → "Continue with GitHub" (dframesgold) → plan Hobby (gratis) → importar `repi` → Deploy → dominio somosrepi.com (DNS en Porkbun, sin tocar MX ni el TXT de SPF).
+- [ ] **Supabase (Mario):**
+  1. supabase.com → entrar con GitHub → crear la organización **Repi** (Free) → New project:
+     - nombre `repi`;
+     - región **Central EU (Frankfurt)**;
+     - contraseña de la base de datos generada y guardada en el gestor de contraseñas.
+  2. **Invitar a Diego** a la organización: Organization settings → Team → Invite, como Owner.
+  3. Aplicar la migración `supabase/migrations/20261221000000_initial_schema.sql`, con la CLI de Supabase (`npx supabase link` + `npx supabase db push`) o pegándola en el SQL Editor.
+  4. Probar el RLS con dos negocios de prueba.
+  5. Pasar a Diego por el gestor de contraseñas (no por WhatsApp ni por GitHub):
+     - Project URL;
+     - publishable key (antes "anon");
+     - secret key (antes "service_role").
+     
+     Van en `.env.local` de cada uno y en las variables de entorno de Vercel.
 - [ ] **Gestor de contraseñas compartido** con Mario (Bitwarden, gratis para 2 personas): ahí van todas las contraseñas y claves.
 - [ ] Resend (emails): más adelante.
 - [x] Crear el proyecto Next.js (esqueleto con las 4 pantallas, API de prueba y comprobación automática en GitHub). PR #1 fusionado el 20/12/2026.
