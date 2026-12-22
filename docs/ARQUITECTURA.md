@@ -240,6 +240,10 @@ Los **secretos** (claves de Stripe, Supabase y Resend, certificado de Apple, JSO
 
 ### Fase 1: Tarjeta de sellos, lo mínimo para los pilotos (semanas 2-5)
 
+- [x] Esquema de base de datos con RLS (`supabase/migrations/`), sin aplicar aún.
+- [x] Lógica de sellos, premios y antitrampas (`src/lib/stamps/`), con pruebas.
+- [x] Contenido de las tarjetas: objeto de Google Wallet con enlace firmado y `pass.json` de Apple (`src/lib/wallet/`), con pruebas. Falta firmar el `.pkpass` y actualizar las tarjetas.
+
 - [ ] Registro y login del dueño. Crear el negocio.
 - [ ] Configurar la tarjeta: nombre, logo, color, número de sellos y premio.
 - [ ] Descargar el cartel PDF con el QR.
