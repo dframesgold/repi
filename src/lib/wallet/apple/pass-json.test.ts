@@ -30,3 +30,10 @@ test("pass.json con QR, sellos y servicio web", () => {
 test("rechaza un token demasiado corto", () => {
   assert.throws(() => buildPassJson(config, { ...card, authToken: "corto" }));
 });
+
+test("solo notifica cuando hay un aviso", () => {
+  const [none] = buildPassJson(config, card).storeCard.backFields;
+  assert.equal("changeMessage" in none, false);
+  const [message] = buildPassJson(config, { ...card, latestMessage: "Hola, Laura" }).storeCard.backFields;
+  assert.deepEqual(message, { key: "message", label: "Último mensaje", value: "Hola, Laura", changeMessage: "%@" });
+});

@@ -23,7 +23,7 @@ export type ApplePassCard = {
   qrValue: string;
   progressLabel: string;
   rewardText: string;
-  /** Mensaje del dueño que aparece como notificación (fase 2). */
+  /** Aviso del negocio. El iPhone lo enseña como notificación cuando cambia. */
   latestMessage?: string;
 };
 
@@ -66,8 +66,11 @@ export function buildPassJson(config: ApplePassConfig, card: ApplePassCard) {
       secondaryFields: [{ key: "reward", label: "PREMIO", value: card.rewardText }],
       auxiliaryFields: [{ key: "name", label: "CLIENTE", value: card.customerName }],
       backFields: [
-        // Al cambiar este campo, el iPhone enseña el texto como notificación.
-        { key: "message", label: "Último mensaje", value: card.latestMessage ?? "—", changeMessage: "%@" },
+        // Al cambiar este campo, el iPhone enseña el texto como notificación. Sin aviso no lleva
+        // changeMessage, para que quitarlo cuando el cliente vuelve no mande otra notificación.
+        card.latestMessage
+          ? { key: "message", label: "Último mensaje", value: card.latestMessage, changeMessage: "%@" }
+          : { key: "message", label: "Último mensaje", value: "—" },
         { key: "about", label: "Repi", value: "Tarjeta de fidelización gestionada por Repi · somosrepi.com" },
       ],
     },

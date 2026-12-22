@@ -261,7 +261,7 @@ Los **secretos** (claves de Stripe, Supabase y Resend, certificado de Apple, JSO
 ### Fase 2: Mensajes y que vuelvan (semanas 6-8)
 
 - [ ] Mensajes manuales a todos o a un grupo.
-- [ ] Mensajes automáticos (bienvenida, te echamos de menos, casi premio, premio esperando, cumpleaños).
+- [ ] Mensajes automáticos (bienvenida, ~~te echamos de menos~~ hecho en `feature/avisos`, casi premio, premio esperando, cumpleaños).
 - [ ] Pedir reseña de Google.
 - [ ] Informe mensual por email con "visitas traídas" y dinero estimado.
 

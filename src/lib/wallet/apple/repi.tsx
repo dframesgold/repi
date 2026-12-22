@@ -107,6 +107,7 @@ export async function buildApplePass(info: AppleCardInfo): Promise<Buffer> {
         { stampsForReward: shop.goal, minMinutesBetweenStamps: 0 },
       ),
       rewardText: shop.reward,
+      latestMessage: info.message ?? undefined,
     },
   );
   return signPass(
@@ -134,9 +135,9 @@ export function passResponse(pass: Buffer, updated: string) {
   });
 }
 
-/** Avisa a los iPhones que tienen la tarjeta para que pidan los sellos nuevos. */
+/** Avisa a los iPhones que tienen la tarjeta para que pidan la nueva. Devuelve a cuántos ha llegado. */
 export async function syncApple(code: string) {
-  if (!appleReady()) return;
+  if (!appleReady()) return 0;
   const tokens = await rpc<string[]>("apple_push_tokens", { code });
-  await pushUpdate(tokens, process.env.APPLE_PASS_TYPE_ID!, certificatesFromEnv());
+  return pushUpdate(tokens, process.env.APPLE_PASS_TYPE_ID!, certificatesFromEnv());
 }

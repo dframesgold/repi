@@ -4,6 +4,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import Image from "next/image";
 import Counter from "./counter";
+import Reminders from "./reminders";
 import Dashboard from "./dashboard";
 import type { Demo, Program } from "./model";
 import s from "./panel.module.css";
@@ -28,6 +29,7 @@ export type Connection = {
   exit: () => void;
   switchShop?: () => void;
   counter: ReactNode;
+  reminders: ReactNode;
 };
 
 function Frame({ children }: { children: ReactNode }) {
@@ -242,6 +244,7 @@ function Shops({ db }: { db: SupabaseClient }) {
           save,
           exit,
           counter: <Counter db={db} shop={shop} />,
+          reminders: <Reminders db={db} shop={shop} />,
           switchShop:
             shops && shops.length > 1
               ? () => {

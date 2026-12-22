@@ -81,6 +81,18 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
 
+### 22/12/2026 · Mario (con Claude) · Avisos automáticos
+
+- Rama `feature/avisos`, encima de `feature/apple-wallet`. **Orden de revisión: #5, #6 y esta.**
+- Primer mensaje automático de la fase 2: "hace tiempo que no vienes". Tarea diaria en `/api/avisos`, entre las 17:00 y las 18:59 según la hora de verano (el plan Hobby no garantiza el minuto).
+- Pestaña "Avisos" en el panel: activarlo, días sin venir (21 por defecto) y texto. Viene **apagado**. Enseña cuántos se enviaron y cuántos clientes volvieron en 14 días.
+- Solo a quien aceptó avisos y tiene la tarjeta en Wallet. Una vez por ausencia. El cliente puede retirar el permiso desde su tarjeta.
+- Cambio sobre `docs/ARQUITECTURA.md` 2.4: de momento son días fijos por negocio, no el ritmo de cada cliente.
+- Migración `20261222020000_avisos.sql`, **sin aplicar en Supabase**. Va después de la de Apple Wallet.
+- Claves nuevas en Vercel: `SUPABASE_SERVICE_ROLE_KEY` y `CRON_SECRET`. Las dos son secretas.
+- Probado con Google simulado: envío, fallo y reintento, y sin repetir. **Sin probar en móviles reales.**
+- **Siguiente:** "te falta un sello" y cumpleaños, con la misma tarea.
+
 ### 22/12/2026 · Mario (con Claude) · Apple Wallet
 
 - Rama `feature/apple-wallet`, encima de `feature/alta-escaner`. **Revisar y fusionar primero la otra.**

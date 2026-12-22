@@ -77,3 +77,18 @@ export async function updateCard(sa: ServiceAccount, business: GoogleWalletBusin
   await check(response, "loyaltyObject");
   return true;
 }
+
+/** Enseña un aviso en el móvil. Google admite 3 al día por tarjeta. Devuelve false si no tiene la tarjeta. */
+export async function notifyCard(
+  sa: ServiceAccount,
+  issuerId: string,
+  serialNumber: string,
+  message: { id: string; header: string; body: string },
+) {
+  const response = await call(sa, "POST", `loyaltyObject/${objectId(issuerId, serialNumber)}/addMessage`, {
+    message: { ...message, messageType: "TEXT_AND_NOTIFY" },
+  });
+  if (response.status === 404) return false;
+  await check(response, "addMessage");
+  return true;
+}

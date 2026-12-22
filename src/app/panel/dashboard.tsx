@@ -5,6 +5,7 @@ import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
+  Bell,
   Check,
   ChevronRight,
   Gift,
@@ -36,8 +37,8 @@ import type { Connection, Change } from "./access";
 import { Pass, symbols } from "./pass";
 import s from "./panel.module.css";
 
-const sections = ["Resumen", "Clientes", "Mi tarjeta", "Actividad", "Mostrador"];
-const icons = [LayoutDashboard, Users, Wallet, History, QrCode];
+const sections = ["Resumen", "Clientes", "Mi tarjeta", "Actividad", "Mostrador", "Avisos"];
+const icons = [LayoutDashboard, Users, Wallet, History, QrCode, Bell];
 const symbolNames = ["Café", "Tijeras", "Corazón", "Camiseta"];
 const colors = ["Azul", "Marino", "Teja", "Verde", "Violeta", "Frambuesa"];
 const titles = {
@@ -362,7 +363,7 @@ export default function Dashboard({ remote }: { remote?: Connection }) {
             Repi
           </Link>
           <nav>
-            {sections.slice(0, remote ? 5 : 4).map((name, i) => {
+            {sections.slice(0, remote ? 6 : 4).map((name, i) => {
               const Icon = icons[i];
               return (
                 <button
@@ -417,6 +418,7 @@ export default function Dashboard({ remote }: { remote?: Connection }) {
                   "Personaliza la tarjeta de tu negocio.",
                   "Historial de sellos, canjes y altas.",
                   "El QR para tus clientes y el escáner de tu equipo.",
+                  "Mensajes automáticos para que tus clientes vuelvan.",
                 ][tab]
               }
             </p>
@@ -692,6 +694,7 @@ export default function Dashboard({ remote }: { remote?: Connection }) {
           </section>
         )}
         {tab === 4 && remote?.counter}
+        {tab === 5 && remote?.reminders}
         {remote ? (
           <p className={s.note}>
             Datos del negocio ·{" "}

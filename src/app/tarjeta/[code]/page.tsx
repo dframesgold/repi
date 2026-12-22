@@ -9,6 +9,7 @@ import s from "@/components/customer.module.css";
 import { rpc, type CardInfo } from "@/lib/db";
 import { appleReady } from "@/lib/wallet/apple/repi";
 import { googleReady } from "@/lib/wallet/google/repi";
+import Consent from "./consent";
 import Refresh from "./refresh";
 
 export const metadata: Metadata = {
@@ -80,6 +81,7 @@ async function Card({ code, walletError }: { code: string; walletError: boolean 
           Guardar en Google Wallet
         </a>
       )}
+      {card.consent !== undefined && <Consent code={code} shop={shop.name} initial={card.consent} />}
       <p className={s.muted}>
         Para tenerla a mano, pulsa Compartir (iPhone) o el menú ⋮ (Android) y elige «Añadir a pantalla de inicio». No
         compartas este enlace: es tu tarjeta.
