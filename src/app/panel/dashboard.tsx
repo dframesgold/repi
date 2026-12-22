@@ -45,7 +45,7 @@ const titles = {
   reward: "Premio canjeado",
   join: "Alta de cliente",
 };
-type Popup = "reset" | "new" | "stamp" | "reward" | "pick" | "discard" | null;
+type Popup = "reset" | "new" | "stamp" | "reward" | "pick" | "discard" | "forget" | null;
 
 function Summary({
   data,
@@ -730,6 +730,7 @@ export default function Dashboard({ remote }: { remote?: Connection }) {
               new: remote ? "Nuevo cliente" : "Nuevo cliente de prueba",
               reset: "Restablecer demo",
               discard: "Cambios sin guardar",
+              forget: "Borrar cliente",
             }[popup]
           }
         >
@@ -845,6 +846,28 @@ export default function Dashboard({ remote }: { remote?: Connection }) {
                 }
               >
                 {popup === "stamp" ? "Confirmar sello" : "Confirmar canje"}
+              </button>
+              {remote && (
+                <button className={s.text} disabled={saving} onClick={() => setPopup("forget")}>
+                  Borrar a este cliente
+                </button>
+              )}
+            </>
+          )}
+          {popup === "forget" && selected && (
+            <>
+              <p>
+                Se borrarán los datos, los sellos, los premios y el historial de <strong>{selected.name}</strong>. Su
+                tarjeta dejará de funcionar. No se puede deshacer.
+              </p>
+              <button
+                className={s.primary}
+                disabled={saving}
+                onClick={() =>
+                  commit(data, "Cliente borrado", { action: "forget", payload: { id: selected.id } })
+                }
+              >
+                Borrar definitivamente
               </button>
             </>
           )}

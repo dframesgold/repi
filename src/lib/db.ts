@@ -10,14 +10,19 @@ export const dbReady = Boolean(url && key);
 /** Error con el código que devuelve la base de datos ("too_soon", "not_found"…). */
 export class DbError extends Error {}
 
-export async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
+export async function rpc<T>(name: string, args: Record<string, unknown>, session?: string): Promise<T> {
   if (!url || !key) throw new DbError("not_configured");
   const response = await fetch(`${url}/rest/v1/rpc/${name}`, {
     method: "POST",
-    headers: { apikey: key, "Content-Type": "application/json" },
+    headers: {
+      apikey: key,
+      "Content-Type": "application/json",
+      ...(session ? { Authorization: `Bearer ${session}` } : {}),
+    },
     body: JSON.stringify(args),
     cache: "no-store",
   });
+  // Las funciones que no devuelven nada responden sin cuerpo.
   const body = await response.json().catch(() => null);
   if (!response.ok) throw new DbError(typeof body?.message === "string" ? body.message : "unavailable");
   return body as T;
@@ -31,6 +36,8 @@ export type CardInfo = {
   stamps: number;
   rewards: number;
 };
+/** CardInfo con lo que necesita la tarjeta de Apple. */
+export type AppleCardInfo = CardInfo & { code: string; token: string; updated: string };
 export type ScannerInfo = { shop: string; staff: string; color: string; goal: number; reward: string };
 export type ScannedCard = {
   name: string;

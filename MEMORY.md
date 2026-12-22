@@ -32,7 +32,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   3. Configurar las dos variables públicas de Supabase en Vercel y probar el alta por correo.
   4. Probar alta y escáner en el iPhone y el Android.
   5. Google Wallet en el Android, con las claves de Diego.
-  6. Apple Wallet: firmar el `.pkpass` y que se actualice solo.
+  6. Apple Wallet: código en `feature/apple-wallet`. Falta la cuenta, el certificado y probarlo (`docs/APPLE_WALLET.md`).
 - **Siguiente (negocio):** activar la renovación automática del dominio. La marca queda aplazada.
 - **Bloqueos:** Apple Developer (se paga el 22/12/2026).
 
@@ -80,6 +80,19 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 22/12/2026 · Mario (con Claude) · Apple Wallet
+
+- Rama `feature/apple-wallet`, encima de `feature/alta-escaner`. **Revisar y fusionar primero la otra.**
+- Botón "Añadir a Apple Wallet": genera y firma el `.pkpass` con `passkit-generator`, con la imagen de los sellos.
+- Servicio web para los iPhones en `/api/apple/v1` y aviso por APNs al sellar.
+- Los sellos y canjes hechos a mano en el panel también llegan a Wallet (Apple y Google).
+- El propietario puede borrar a un cliente con todos sus datos.
+- Dependencia nueva: `passkit-generator`, prevista en la arquitectura.
+- Migración `20261222010000_apple_wallet.sql`, **sin aplicar en Supabase**. Pasos para activar todo en `docs/APPLE_WALLET.md`.
+- Probado con certificados de prueba: firma, registro, cambios y descarga. **Sin probar con Apple ni en un iPhone real.** 15 pruebas, linter, tipos y build correctos.
+- Pendiente: al cambiar el color, el premio o el nombre del negocio, las tarjetas ya instaladas no se actualizan hasta el siguiente sello.
+- **Siguiente:** cuenta de Apple Developer y seguir `docs/APPLE_WALLET.md`.
 
 ### 22/12/2026 · Mario (con Claude) · Alta del cliente y escáner
 

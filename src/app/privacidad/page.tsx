@@ -30,7 +30,8 @@ export default function PrivacyPage() {
         <h2>Dónde</h2>
         <p>
           La base de datos está en Fráncfort, en la Unión Europea. Si guardas la tarjeta en Google Wallet, Google recibe
-          tu nombre, tus sellos y el nombre del negocio.
+          tu nombre, tus sellos y el nombre del negocio. Si la guardas en Apple Wallet, le mandamos a Apple un aviso sin
+          datos tuyos cada vez que cambia.
         </p>
         <h2>Tus derechos</h2>
         <p>

@@ -45,13 +45,9 @@ export async function googleSaveUrl(code: string): Promise<string | null> {
   return buildSaveUrl(sa, business, card.serialNumber, [site.url]);
 }
 
-/** Lleva los sellos nuevos a la tarjeta del móvil. Si falla, el sello ya está guardado: solo se apunta. */
+/** Lleva los sellos nuevos a la tarjeta del móvil. */
 export async function syncGoogle(code: string) {
   if (!googleReady()) return;
-  try {
-    const info = await rpc<CardInfo | null>("card_info", { code });
-    if (info) await updateCard(serviceAccountFromEnv(), ...convert(code, info));
-  } catch (error) {
-    console.error("No se ha actualizado la tarjeta de Google Wallet", error);
-  }
+  const info = await rpc<CardInfo | null>("card_info", { code });
+  if (info) await updateCard(serviceAccountFromEnv(), ...convert(code, info));
 }

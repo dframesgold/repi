@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { DbError, rpc, type ScannedCard } from "@/lib/db";
-import { syncGoogle } from "@/lib/wallet/google/repi";
+import { syncWallets } from "@/lib/wallet/sync";
 
 // Lo llama el escáner del empleado. Pasa por el servidor para actualizar después la tarjeta de Wallet.
 //   scan    lee la tarjeta y, si no tiene premios pendientes, la sella directamente;
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       action: done,
       version: typeof version === "string" ? version : null,
     });
-    after(() => syncGoogle(code));
+    after(() => syncWallets(code));
     return Response.json({ card, done });
   } catch (error) {
     const reason = error instanceof DbError ? error.message : "unavailable";

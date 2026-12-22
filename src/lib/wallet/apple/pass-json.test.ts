@@ -22,7 +22,7 @@ test("convierte el color", () => {
 test("pass.json con QR, sellos y servicio web", () => {
   const p = buildPassJson(config, card);
   assert.equal(p.barcodes[0].message, "secret123");
-  assert.equal(p.storeCard.primaryFields[0].value, "7/10");
+  assert.equal(p.storeCard.headerFields[0].value, "7/10");
   assert.equal(p.webServiceURL, config.webServiceURL);
   assert.equal(p.passTypeIdentifier, "pass.com.somosrepi.loyalty");
 });

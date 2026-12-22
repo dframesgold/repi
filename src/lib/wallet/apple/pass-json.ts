@@ -1,10 +1,7 @@
 // Contenido (pass.json) de la tarjeta de Apple Wallet, tipo "storeCard".
 // Documentación: https://developer.apple.com/documentation/walletpasses/pass
 //
-// Esto solo arma el JSON. Para tener un .pkpass hay que añadir las imágenes
-// (icon.png, logo.png, strip.png con los sellos) y firmarlo con el certificado
-// del Pass Type ID (passkit-generator). Eso queda pendiente de tener la cuenta
-// de Apple Developer.
+// Esto solo arma el JSON. pkpass.ts añade las imágenes y lo firma.
 //
 // ⚠️ webServiceURL y passTypeIdentifier no se cambian nunca (docs/ARQUITECTURA.md, sección 5).
 
@@ -62,7 +59,8 @@ export function buildPassJson(config: ApplePassConfig, card: ApplePassCard) {
       },
     ],
     storeCard: {
-      primaryFields: [
+      // Los sellos van arriba y no en primaryFields, que se escribe encima de la imagen de los sellos.
+      headerFields: [
         { key: "stamps", label: "SELLOS", value: card.progressLabel, changeMessage: "Tu tarjeta: %@" },
       ],
       secondaryFields: [{ key: "reward", label: "PREMIO", value: card.rewardText }],
