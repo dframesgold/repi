@@ -29,11 +29,10 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - **Siguiente (desarrollo):**
   1. Cuentas: **Vercel (Diego)**, **Supabase (creado en Frankfurt)** y Apple Developer (Diego, 22/12/2026). PR #2 (web) fusionado en `main`. La web de Mario con panel conectado está en `codex/repi-panel-supabase`: se compara con la de `main` en la vista previa de Vercel antes de decidir.
   2. Revisar y fusionar `feature/alta-escaner` (Mario): web, panel, alta, tarjeta web, escáner y núcleo.
-  3. Aplicar en Supabase la migración `20261222000000_alta_y_escaner.sql`.
-  4. Configurar las variables en Vercel, revisar las redirecciones de Auth y probar el alta por correo.
-  5. Probar alta y escáner en el iPhone y el Android.
-  6. Google Wallet en el Android, con las claves de Diego.
-  7. Apple Wallet: firmar el `.pkpass` y que se actualice solo.
+  3. Configurar las dos variables públicas de Supabase en Vercel y probar el alta por correo.
+  4. Probar alta y escáner en el iPhone y el Android.
+  5. Google Wallet en el Android, con las claves de Diego.
+  6. Apple Wallet: firmar el `.pkpass` y que se actualice solo.
 - **Siguiente (negocio):** activar la renovación automática del dominio. La marca queda aplazada.
 - **Bloqueos:** Apple Developer (se paga el 22/12/2026).
 
@@ -90,10 +89,12 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - **Escáner** en `/escanear/{token}`: abre la cámara, lee el QR y pone el sello solo. Si hay premio pendiente, pregunta si se canjea.
 - **Panel:** pestaña nueva "Mostrador" con el cartel para imprimir y los enlaces de escáner por empleado (crear, copiar y desactivar).
 - **Google Wallet:** botón "Guardar en Google Wallet" en la tarjeta y actualización de los sellos al escanear. Solo aparece si están las dos claves `GOOGLE_*` en el servidor. **Sin probar con Google de verdad**: las credenciales las tiene Diego. Los sellos puestos a mano desde el panel todavía no llegan a Google Wallet.
-- **Base de datos:** migración `20261222000000_alta_y_escaner.sql`. **Pendiente de aplicar en Supabase**; sin ella no funcionan el alta, el escáner ni "Mostrador".
+- **Base de datos:** migración `20261222000000_alta_y_escaner.sql`, aplicada en Supabase el 22/12/2026 y comprobados los permisos. No volver a aplicarla.
+- **Supabase Auth:** Site URL en https://somosrepi.com y retorno permitido a `/panel` en somosrepi.com y en localhost:3000.
+- **Vercel:** el GitHub de Mario ya está unido a la cuenta de otro proyecto suyo, así que no puede abrir una cuenta Hobby aparte con él. La vía más simple es que Diego revise y fusione en su Vercel.
 - `/privacidad` es un **borrador**: falta el titular y la revisión de un profesional antes del primer piloto.
 - Probado con una base Postgres de prueba y un navegador con cámara simulada: alta, sello, freno al doble sello, premio, canje y enlace desactivado. `npm run lint`, tipos, 13 pruebas y build pasan. Falta probarlo en el iPhone y el Android.
-- **Siguiente:** aplicar la migración, poner las variables en Vercel, probar en los dos móviles y, con las claves de Diego, Google Wallet.
+- **Siguiente:** poner las variables en Vercel, probar en los dos móviles y, con las claves de Diego, Google Wallet.
 
 ### 21/12/2026 · Mario · Panel conectado
 

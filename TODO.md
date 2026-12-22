@@ -57,7 +57,8 @@
 - [ ] **Vercel (Diego):** vercel.com/signup → "Continue with GitHub" (dframesgold) → plan Hobby (gratis) → importar `repi` → Deploy → dominio somosrepi.com (DNS en Porkbun, sin tocar MX ni el TXT de SPF).
 - [x] Organización Repi y proyecto gratuito `repi` en Frankfurt.
 - [x] Aplicar las dos migraciones y comprobar RLS con dos negocios de prueba.
-- [ ] Aplicar `supabase/migrations/20261222000000_alta_y_escaner.sql` en el SQL Editor.
+- [x] Aplicar `supabase/migrations/20261222000000_alta_y_escaner.sql` (22/12/2026).
+- [x] URL de retorno de Supabase Auth en somosrepi.com.
 - [ ] Guardar la contraseña de la base de datos en el gestor de contraseñas. De momento está en el archivo local privado de Mario.
 - [ ] Acordar con Mario el acceso de Diego a la organización Repi.
 - [ ] Configurar en Vercel las variables públicas de la web y la URL de retorno de Supabase Auth. Ver `docs/ARQUITECTURA.md`.

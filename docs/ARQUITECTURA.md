@@ -158,7 +158,7 @@ Cada negocio solo ve lo suyo. **Todas las tablas llevan `business_id`** y usamos
 
 El panel `/panel` utiliza Supabase Auth con correo y contraseña. Al entrar por primera vez, el usuario crea un negocio y queda como propietario. La demo `/panel/demo` está separada y nunca sincroniza sus datos. Las tarjetas nuevas se registran como web, sin emisión de pases.
 
-En el proyecto Repi de Frankfurt ya se aplicaron las dos migraciones del 21/12/2026. La del 22/12/2026 (`alta_y_escaner`) está pendiente. La primera coincide con la de la rama del núcleo. No volver a aplicarla a mano. La prueba `supabase/tests/panel.sql` comprueba RLS con dos negocios y revierte los datos creados.
+En el proyecto Repi de Frankfurt ya se aplicaron las tres migraciones de `supabase/migrations`. La primera coincide con la de la rama del núcleo. No volver a aplicarla a mano. La prueba `supabase/tests/panel.sql` comprueba RLS con dos negocios y revierte los datos creados.
 
 - En Vercel, definir `NEXT_PUBLIC_SUPABASE_URL` con la URL del proyecto y `NEXT_PUBLIC_SUPABASE_ANON_KEY` con la **clave publicable**. Volver a desplegar tras configurarlas. El panel no necesita claves secretas.
 - En Supabase Auth, configurar el dominio definitivo y permitir la URL exacta de retorno terminada en `/panel`. Comprobar el correo de confirmación y el acceso antes de invitar negocios.
