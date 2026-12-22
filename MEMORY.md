@@ -11,7 +11,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 *Actualizar en cada sesión.*
 
 - **Fase:** 0 → 1. Web y panel con Supabase en revisión.
-- **Última actualización:** 21/12/2026
+- **Última actualización:** 22/12/2026
 - **Reparto:**
   - **Diego + IA:** desarrollo.
   - **Mario:** redes sociales, logo y vídeos.
@@ -28,11 +28,12 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - **Correo principal de la empresa:** ventas@somosrepi.com.
 - **Siguiente (desarrollo):**
   1. Cuentas: **Vercel (Diego)**, **Supabase (creado en Frankfurt)** y Apple Developer (Diego, 22/12/2026). PR #2 (web) fusionado en `main`. La web de Mario con panel conectado está en `codex/repi-panel-supabase`: se compara con la de `main` en la vista previa de Vercel antes de decidir.
-  2. Configurar las dos variables públicas en Vercel, revisar las redirecciones de Auth y probar el alta por correo.
-  3. Revisar y fusionar la rama de Mario `feature/nucleo-tarjeta`.
-  4. Prueba con Google Wallet en el Android, con el enlace firmado de Mario.
-  5. Prueba con Apple Wallet: una tarjeta de verdad en el iPhone que se actualiza sola.
-  6. Escáner.
+  2. Revisar y fusionar `feature/alta-escaner` (Mario): web, panel, alta, tarjeta web, escáner y núcleo.
+  3. Aplicar en Supabase la migración `20261222000000_alta_y_escaner.sql`.
+  4. Configurar las variables en Vercel, revisar las redirecciones de Auth y probar el alta por correo.
+  5. Probar alta y escáner en el iPhone y el Android.
+  6. Google Wallet en el Android, con las claves de Diego.
+  7. Apple Wallet: firmar el `.pkpass` y que se actualice solo.
 - **Siguiente (negocio):** activar la renovación automática del dominio. La marca queda aplazada.
 - **Bloqueos:** Apple Developer (se paga el 22/12/2026).
 
@@ -73,12 +74,26 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 | 21/12/2026 | **Marca aplazada:** no se registra en la OEPM hasta ver que el negocio funciona | Ahorrar ~300 € al principio. Riesgo asumido: otro podría solicitarla antes |
 | 21/12/2026 | Correo principal de la empresa: **ventas@somosrepi.com** (botones de la web) | |
 | 19/12/2026 | **Los commits van solo a nombre de quien los hace.** Sin `Co-Authored-By` de la IA ni "Generated with…". Desactivado para Claude Code en `.claude/settings.json` | Decisión de Diego |
+| 22/12/2026 | El alta, la tarjeta web y el escáner llaman a funciones de la base de datos con la clave **publicable**, en lugar de usar la clave secreta de Supabase en el servidor. *Propuesta de Mario, a confirmar por Diego* | Un secreto menos que guardar. El rol público no lee ninguna tabla: cada función exige el código de la tarjeta o el token del empleado |
 
 ---
 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 22/12/2026 · Mario (con Claude) · Alta del cliente y escáner
+
+- Rama `feature/alta-escaner`: une `codex/repi-panel-supabase` (web y panel) con `feature/nucleo-tarjeta`, así que con revisar esta basta.
+- **Alta** en `/t/{slug}`: nombre, cumpleaños opcional y casilla de avisos sin marcar. Crea la tarjeta y lleva a `/tarjeta/{código}`.
+- **Tarjeta web** en `/tarjeta/{código}`: sellos, premio y QR. Se actualiza sola mientras está abierta. Sirve en cualquier móvil, sin esperar a Wallet.
+- **Escáner** en `/escanear/{token}`: abre la cámara, lee el QR y pone el sello solo. Si hay premio pendiente, pregunta si se canjea.
+- **Panel:** pestaña nueva "Mostrador" con el cartel para imprimir y los enlaces de escáner por empleado (crear, copiar y desactivar).
+- **Google Wallet:** botón "Guardar en Google Wallet" en la tarjeta y actualización de los sellos al escanear. Solo aparece si están las dos claves `GOOGLE_*` en el servidor. **Sin probar con Google de verdad**: las credenciales las tiene Diego. Los sellos puestos a mano desde el panel todavía no llegan a Google Wallet.
+- **Base de datos:** migración `20261222000000_alta_y_escaner.sql`. **Pendiente de aplicar en Supabase**; sin ella no funcionan el alta, el escáner ni "Mostrador".
+- `/privacidad` es un **borrador**: falta el titular y la revisión de un profesional antes del primer piloto.
+- Probado con una base Postgres de prueba y un navegador con cámara simulada: alta, sello, freno al doble sello, premio, canje y enlace desactivado. `npm run lint`, tipos, 13 pruebas y build pasan. Falta probarlo en el iPhone y el Android.
+- **Siguiente:** aplicar la migración, poner las variables en Vercel, probar en los dos móviles y, con las claves de Diego, Google Wallet.
 
 ### 21/12/2026 · Mario · Panel conectado
 

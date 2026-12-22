@@ -4,9 +4,9 @@
 // Cómo se usa:
 //   1. buildLoyaltyClass(): una "clase" por negocio (logo, color, nombre del programa).
 //   2. buildLoyaltyObject(): un "objeto" por cliente (sus sellos y el QR que lee el escáner).
-//   3. buildSaveUrl(): enlace "Guardar en Google Wallet" firmado con la cuenta de servicio.
-//      Google crea la clase y el objeto la primera vez que el cliente pulsa el enlace.
-// Para actualizar los sellos después se usa la API REST (PATCH del objeto): pendiente.
+//   3. saveCard() en api.ts los crea o los actualiza en Google.
+//   4. buildSaveUrl(): enlace "Guardar en Google Wallet" firmado con la cuenta de servicio.
+//      Solo lleva los identificadores, para que el enlace sea corto.
 
 import { createSign } from "node:crypto";
 
@@ -86,14 +86,20 @@ export type ServiceAccount = { client_email: string; private_key: string };
 
 const base64url = (input: string | Buffer) => Buffer.from(input).toString("base64url");
 
-/** Enlace "Guardar en Google Wallet" firmado (JWT RS256). */
+/** Firma un JWT (RS256) con la clave de la cuenta de servicio. */
+export function signJwt(serviceAccount: ServiceAccount, claims: object): string {
+  const unsigned = `${base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }))}.${base64url(JSON.stringify(claims))}`;
+  const signature = createSign("RSA-SHA256").update(unsigned).sign(serviceAccount.private_key);
+  return `${unsigned}.${base64url(signature)}`;
+}
+
+/** Enlace "Guardar en Google Wallet" firmado. */
 export function buildSaveUrl(
   serviceAccount: ServiceAccount,
   b: GoogleWalletBusiness,
-  card: GoogleWalletCard,
+  serialNumber: string,
   origins: string[],
 ): string {
-  const header = { alg: "RS256", typ: "JWT" };
   const claims = {
     iss: serviceAccount.client_email,
     aud: "google",
@@ -101,13 +107,10 @@ export function buildSaveUrl(
     iat: Math.floor(Date.now() / 1000),
     origins,
     payload: {
-      loyaltyClasses: [buildLoyaltyClass(b)],
-      loyaltyObjects: [buildLoyaltyObject(b, card)],
+      loyaltyObjects: [{ id: objectId(b.issuerId, serialNumber), classId: classId(b) }],
     },
   };
-  const unsigned = `${base64url(JSON.stringify(header))}.${base64url(JSON.stringify(claims))}`;
-  const signature = createSign("RSA-SHA256").update(unsigned).sign(serviceAccount.private_key);
-  return `https://pay.google.com/gp/v/save/${unsigned}.${base64url(signature)}`;
+  return `https://pay.google.com/gp/v/save/${signJwt(serviceAccount, claims)}`;
 }
 
 /** Lee la cuenta de servicio de GOOGLE_SERVICE_ACCOUNT_JSON_BASE64 (ver .env.example). */

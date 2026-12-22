@@ -35,7 +35,7 @@ test("el objeto lleva el QR y los sellos", () => {
 test("el enlace de guardar está firmado y se puede verificar", () => {
   const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
   const sa = { client_email: "repi@test.iam.gserviceaccount.com", private_key: privateKey.export({ type: "pkcs8", format: "pem" }).toString() };
-  const url = buildSaveUrl(sa, business, card, ["https://somosrepi.com"]);
+  const url = buildSaveUrl(sa, business, card.serialNumber, ["https://somosrepi.com"]);
   assert.ok(url.startsWith("https://pay.google.com/gp/v/save/"));
 
   const [h, p, s] = url.split("/").pop()!.split(".");
@@ -44,5 +44,6 @@ test("el enlace de guardar está firmado y se puede verificar", () => {
 
   const claims = JSON.parse(Buffer.from(p, "base64url").toString());
   assert.equal(claims.typ, "savetowallet");
-  assert.equal(claims.payload.loyaltyObjects[0].accountName, "Laura");
+  assert.equal(claims.payload.loyaltyObjects[0].id, objectId(business.issuerId, card.serialNumber));
+  assert.ok(url.length < 1800, "Google recomienda enlaces de menos de 1800 caracteres");
 });

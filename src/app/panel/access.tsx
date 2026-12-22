@@ -3,6 +3,7 @@ import { useState, useEffect, type ReactNode, type FormEvent } from "react";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import Image from "next/image";
+import Counter from "./counter";
 import Dashboard from "./dashboard";
 import type { Demo, Program } from "./model";
 import s from "./panel.module.css";
@@ -25,6 +26,7 @@ export type Connection = {
   save: (change: Change) => Promise<Demo>;
   exit: () => void;
   switchShop?: () => void;
+  counter: ReactNode;
 };
 
 function Frame({ children }: { children: ReactNode }) {
@@ -224,6 +226,7 @@ function Shops({ db }: { db: SupabaseClient }) {
           initial,
           save,
           exit,
+          counter: <Counter db={db} shop={shop} />,
           switchShop:
             shops && shops.length > 1
               ? () => {

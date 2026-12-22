@@ -7,18 +7,15 @@ import {
   ArrowUpRight,
   Check,
   ChevronRight,
-  Coffee,
   Gift,
-  Heart,
   History,
   LayoutDashboard,
   Minus,
   Plus,
   LogOut,
   RotateCcw,
-  Scissors,
+  QrCode,
   Search,
-  Shirt,
   Stamp,
   Users,
   Wallet,
@@ -36,11 +33,11 @@ import {
   type Customer,
 } from "./model";
 import type { Connection, Change } from "./access";
+import { Pass, symbols } from "./pass";
 import s from "./panel.module.css";
 
-const sections = ["Resumen", "Clientes", "Mi tarjeta", "Actividad"];
-const icons = [LayoutDashboard, Users, Wallet, History];
-const symbols = [Coffee, Scissors, Heart, Shirt];
+const sections = ["Resumen", "Clientes", "Mi tarjeta", "Actividad", "Mostrador"];
+const icons = [LayoutDashboard, Users, Wallet, History, QrCode];
 const symbolNames = ["Café", "Tijeras", "Corazón", "Camiseta"];
 const colors = ["Azul", "Marino", "Teja", "Verde", "Violeta", "Frambuesa"];
 const titles = {
@@ -49,59 +46,6 @@ const titles = {
   join: "Alta de cliente",
 };
 type Popup = "reset" | "new" | "stamp" | "reward" | "pick" | "discard" | null;
-
-function Pass({ program, progress }: { program: Program; progress: number }) {
-  const SymbolIcon = symbols[program.icon];
-  return (
-    <div className={s.pass} style={{ backgroundColor: program.color }}>
-      <div className={s.brandRow}>
-        <strong>{program.name || "Tu negocio"}</strong>
-        <SymbolIcon size={28} />
-      </div>
-      <svg
-        className={s.wave}
-        aria-hidden="true"
-        viewBox="0 0 400 70"
-        preserveAspectRatio="none"
-      >
-        {Array.from({ length: 25 }, (_, i) => (
-          <path
-            key={i}
-            d={`M-8 ${i * 3 - 35} C80 ${115 - i * 0.8} 114 ${i * 3 - 37} 205 ${i * 1.6 + 16} S310 ${i * 4 - 46} 415 ${i * 3 + 19}`}
-          />
-        ))}
-      </svg>
-      <div className={s.punches} aria-hidden="true">
-        {Array.from({ length: program.goal }, (_, i) => (
-          <span
-            key={i}
-            style={
-              i < progress
-                ? {
-                    background: "#fff",
-                    color: program.color,
-                    borderColor: "transparent",
-                  }
-                : {}
-            }
-          >
-            {i < progress ? (
-              <SymbolIcon />
-            ) : i === program.goal - 1 ? (
-              <Gift />
-            ) : null}
-          </span>
-        ))}
-      </div>
-      <div className={s.prize}>
-        <span>{program.reward || "Tu premio"}</span>
-        <b>
-          {progress} / {program.goal}
-        </b>
-      </div>
-    </div>
-  );
-}
 
 function Summary({
   data,
@@ -418,7 +362,7 @@ export default function Dashboard({ remote }: { remote?: Connection }) {
             Repi
           </Link>
           <nav>
-            {sections.map((name, i) => {
+            {sections.slice(0, remote ? 5 : 4).map((name, i) => {
               const Icon = icons[i];
               return (
                 <button
@@ -472,6 +416,7 @@ export default function Dashboard({ remote }: { remote?: Connection }) {
                   "Busca una tarjeta para sellar o canjear un premio.",
                   "Personaliza la tarjeta de tu negocio.",
                   "Historial de sellos, canjes y altas.",
+                  "El QR para tus clientes y el escáner de tu equipo.",
                 ][tab]
               }
             </p>
@@ -746,6 +691,7 @@ export default function Dashboard({ remote }: { remote?: Connection }) {
             ))}
           </section>
         )}
+        {tab === 4 && remote?.counter}
         {remote ? (
           <p className={s.note}>
             Datos del negocio ·{" "}
