@@ -36,6 +36,11 @@ Vale para Claude, ChatGPT, Cursor, Copilot o cualquier otra IA que trabaje en es
   - claves de Stripe, Supabase o Resend.
   
   Si ves uno a punto de subirse, para y avisa.
+- **El repositorio es público** desde el 22/12/2026. Cualquiera puede leer todo el código, el historial, los PRs y sus comentarios:
+  - una clave que llegue a un commit está expuesta para siempre, aunque se borre después. Si pasa, avisa: hay que cambiarla (rotarla) en el servicio;
+  - no pongas datos personales (correos personales, teléfonos, DNI, cuentas bancarias) ni de clientes en el código, los documentos o los PRs;
+  - haz los commits con el correo `…@users.noreply.github.com` de GitHub, no con el personal;
+  - no autorices en Vercel el despliegue de un PR que venga del fork de un desconocido: su código se ejecutaría con nuestras claves.
 - **Datos personales:**
   - del cliente final solo guardamos nombre, cumpleaños (día y mes) y consentimiento;
   - todas las tablas llevan `business_id` y tienen seguridad por filas (RLS) en Supabase;

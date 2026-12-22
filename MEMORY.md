@@ -29,7 +29,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - **Móviles de prueba:** hay un iPhone y un Android.
 - **Correo principal de la empresa:** ventas@somosrepi.com.
 - **Siguiente (desarrollo):**
-  1. Hacer público el repositorio, después de la revisión de secretos (ver Registro del 22/12/2026).
+  1. Comprobar que el próximo PR de Mario se despliega solo en Vercel, ahora que el repo es público.
   2. Probar en el iPhone y el Android el alta por correo, el alta del cliente y el escáner.
   3. Google Wallet en el Android.
   4. Apple Developer (Diego) y, después, Apple Wallet: firmar el `.pkpass` y que se actualice solo (PR #6).
@@ -76,7 +76,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 | 19/12/2026 | **Los commits van solo a nombre de quien los hace.** Sin `Co-Authored-By` de la IA ni "Generated with…". Desactivado para Claude Code en `.claude/settings.json` | Decisión de Diego |
 | 22/12/2026 | El alta, la tarjeta web y el escáner llaman a funciones de la base de datos con la clave **publicable**, en lugar de usar la clave secreta de Supabase en el servidor. *Propuesta de Mario, a confirmar por Diego* | Un secreto menos que guardar. El rol público no lee ninguna tabla: cada función exige el código de la tarjeta o el token del empleado |
 | 22/12/2026 | **Portada: la de Mario** (PR #5) en lugar de la de Diego | Elegida por Diego |
-| 22/12/2026 | **Repositorio público** en GitHub, después de revisar que no hay secretos en el historial | Vercel Hobby solo despliega los commits del dueño de la cuenta (Diego) en repos privados. Con el repo público se despliegan también los de Mario sin pagar Pro. Las claves nunca van en el repo: están en Vercel y en `.env.local` |
+| 22/12/2026 | **Repositorio público** en GitHub, hecho tras revisar que no hay secretos en el historial. Mario acepta que se vean los correos de sus commits antiguos | Vercel Hobby solo despliega los commits del dueño de la cuenta (Diego) en repos privados. Con el repo público se despliegan también los de Mario sin pagar Pro. Las claves nunca van en el repo: están en Vercel y en `.env.local` |
 
 ---
 
@@ -88,8 +88,14 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 
 - Elegida la **portada de Mario**. Fusionado el PR #5 en `main` con un commit de Diego, porque Vercel Hobby no despliega los commits de Mario mientras el repo sea privado. `npm run check` pasa: lint, tipos, 13 pruebas y build.
 - **Vercel:** somosrepi.com es el dominio principal (www redirige), `app.somosrepi.com` añadido, y puestas las variables `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_APP_URL`, `GOOGLE_WALLET_ISSUER_ID` y `GOOGLE_SERVICE_ACCOUNT_JSON_BASE64` (esta última marcada como Sensitive).
-- Decidido hacer **público** el repositorio. Antes, revisión de secretos en todas las ramas, PRs e historial.
-- **Siguiente:** hacer público el repo, probar en los dos móviles y darse de alta en Apple Developer.
+- **Repositorio público.** Antes se revisaron los 20 commits de todas las ramas y PRs, los textos y comentarios de los PRs y el único force-push:
+  - no hay ninguna clave ni certificado, y nunca se subió `.env`, `certs/` ni el JSON de Google;
+  - la clave de Google no aparece en el código que llega al navegador;
+  - las funciones de Supabase siguen siendo seguras con el SQL a la vista.
+  
+  Lo único visible son los correos de los commits antiguos de Mario, que lo acepta. A partir de ahora, correo noreply de GitHub (regla en `AGENTS.md`).
+- Activados en GitHub **secret scanning** y **push protection**: GitHub bloquea un push que lleve una clave. En Vercel hay que mantener activada la protección de forks (Settings → Git → Git Fork Protection).
+- **Siguiente:** comprobar que el próximo PR de Mario se despliega en Vercel, probar en los dos móviles y darse de alta en Apple Developer.
 
 ### 22/12/2026 · Mario (con Claude) · Alta del cliente y escáner
 
