@@ -1,0 +1,44 @@
+// Llamadas a las funciones públicas de Supabase (alta, tarjeta y escáner).
+// Vale para el servidor y el navegador. No usa ninguna clave secreta:
+// ver supabase/migrations/20261222000000_alta_y_escaner.sql.
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+export const dbReady = Boolean(url && key);
+
+/** Error con el código que devuelve la base de datos ("too_soon", "not_found"…). */
+export class DbError extends Error {}
+
+export async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
+  if (!url || !key) throw new DbError("not_configured");
+  const response = await fetch(`${url}/rest/v1/rpc/${name}`, {
+    method: "POST",
+    headers: { apikey: key, "Content-Type": "application/json" },
+    body: JSON.stringify(args),
+    cache: "no-store",
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok) throw new DbError(typeof body?.message === "string" ? body.message : "unavailable");
+  return body as T;
+}
+
+export type ShopCard = { name: string; color: string; icon: number; goal: number; reward: string };
+export type CardInfo = {
+  shop: ShopCard & { slug: string };
+  serial: string;
+  name: string;
+  stamps: number;
+  rewards: number;
+};
+export type ScannerInfo = { shop: string; staff: string; color: string; goal: number; reward: string };
+export type ScannedCard = {
+  name: string;
+  stamps: number;
+  rewards: number;
+  goal: number;
+  reward: string;
+  version: string;
+  unlocked: boolean;
+  canStamp: boolean;
+};

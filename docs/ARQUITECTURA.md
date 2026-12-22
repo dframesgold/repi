@@ -154,6 +154,18 @@ Cada negocio solo ve lo suyo. **Todas las tablas llevan `business_id`** y usamos
 | `messages` | Mensajes enviados (manuales o automáticos): texto, tipo, grupo de destino, fecha |
 | `message_deliveries` | A qué tarjeta llegó cada mensaje y cuándo. Sirve para medir quién volvió |
 
+### Acceso al panel y puesta en marcha
+
+El panel `/panel` utiliza Supabase Auth con correo y contraseña. Al entrar por primera vez, el usuario crea un negocio y queda como propietario. La demo `/panel/demo` está separada y nunca sincroniza sus datos. Las tarjetas nuevas se registran como web, sin emisión de pases.
+
+En el proyecto Repi de Frankfurt ya se aplicaron las tres migraciones de `supabase/migrations`. La primera coincide con la de la rama del núcleo. No volver a aplicarla a mano. La prueba `supabase/tests/panel.sql` comprueba RLS con dos negocios y revierte los datos creados.
+
+- En Vercel, definir `NEXT_PUBLIC_SUPABASE_URL` con la URL del proyecto y `NEXT_PUBLIC_SUPABASE_ANON_KEY` con la **clave publicable**. Volver a desplegar tras configurarlas. El panel no necesita claves secretas.
+- En Supabase Auth, configurar el dominio definitivo y permitir la URL exacta de retorno terminada en `/panel`. Comprobar el correo de confirmación y el acceso antes de invitar negocios.
+- `panel_read` usa RLS. `panel_write` comprueba la pertenencia y el rol y ejecuta los cambios en una transacción. En el sellado bloquea la tarjeta, valida la versión y respeta el intervalo mínimo, de 120 minutos por defecto. Los canjes se descuentan de los premios disponibles.
+- `join_info`, `join_shop`, `card_info`, `scan_info` y `scan_card` son las únicas funciones que puede llamar el rol público (`anon`), que no tiene acceso a ninguna tabla. `panel_staff` gestiona los enlaces de escáner. Las prueba `supabase/tests/alta_escaner.sql`.
+- El resumen se actualiza al guardar y al pulsar «Actualizar». Para el piloto se carga el historial del negocio completo.
+
 ---
 
 ## 5. Direcciones que no se pueden cambiar nunca ⚠️
@@ -229,11 +241,17 @@ Los **secretos** (claves de Stripe, Supabase y Resend, certificado de Apple, JSO
 
 ### Fase 1: Tarjeta de sellos, lo mínimo para los pilotos (semanas 2-5)
 
-- [ ] Registro y login del dueño. Crear el negocio.
+- [x] Esquema de base de datos con RLS (`supabase/migrations/`), sin aplicar aún.
+- [x] Lógica de sellos, premios y antitrampas (`src/lib/stamps/`), con pruebas.
+- [x] Contenido de las tarjetas: objeto de Google Wallet con enlace firmado y `pass.json` de Apple (`src/lib/wallet/`), con pruebas. Falta firmar el `.pkpass` y actualizar las tarjetas.
+
+- [x] Registro y login del dueño. Crear el negocio.
 - [ ] Configurar la tarjeta: nombre, logo, color, número de sellos y premio.
-- [ ] Descargar el cartel PDF con el QR.
-- [ ] Página de alta con Apple Wallet, Google Wallet y tarjeta web para Huawei.
-- [ ] Escáner: sumar sello, canjear premio y antitrampas.
+- [x] Cartel con el QR (se imprime o se guarda en PDF desde el navegador).
+- [x] Página de alta y tarjeta web para cualquier móvil.
+- [ ] Botón de Google Wallet: hecho, falta probarlo con las claves reales.
+- [ ] Botón de Apple Wallet.
+- [x] Escáner: sumar sello, canjear premio y antitrampas.
 - [ ] La tarjeta se actualiza sola al sellar (APNs en Apple, API en Google).
 - [ ] Estadísticas básicas en el panel.
 - [ ] Textos legales mínimos (privacidad y casilla de consentimiento).

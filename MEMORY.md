@@ -10,8 +10,8 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 
 *Actualizar en cada sesión.*
 
-- **Fase:** 0 → 1. Empezamos a programar: esqueleto del proyecto (paso 1 del plan).
-- **Última actualización:** 21/12/2026
+- **Fase:** 0 → 1. Web y panel con Supabase en revisión.
+- **Última actualización:** 22/12/2026
 - **Reparto:**
   - **Diego + IA:** desarrollo.
   - **Mario:** redes sociales, logo y vídeos.
@@ -21,18 +21,18 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   - cuentas de Instagram y TikTok;
   - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado);
   - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (PR #1, fusionado en `main`);
-  - **web pública** (portada de somosrepi.com) con paleta provisional (rama `feature/web-publica`);
+  - **web y panel** en `codex/repi-panel-supabase`. Acceso al panel con Supabase y demo independiente.
   - marca "repi" libre en TMview (búsqueda de Diego, 21/12/2026);
   - **Google Wallet configurado y comprobado** (ver Decisiones). Las credenciales están en `certs/` y en `.env.local` de Diego.
 - **Móviles de prueba:** hay un iPhone y un Android.
 - **Correo principal de la empresa:** ventas@somosrepi.com.
 - **Siguiente (desarrollo):**
-  1. Cuentas: **Vercel (Diego)**, **Supabase (Mario, ver pasos en `TODO.md`)** y Apple Developer (Diego, 22/12/2026). PR #2 (web) fusionado en `main`. La web de Mario está en `codex/repi-web-panel`: se compara con la de `main` en la vista previa de Vercel antes de decidir.
-  2. Publicar en Vercel con somosrepi.com y aplicar la migración de Mario en Supabase.
-  3. Revisar y fusionar la rama de Mario `feature/nucleo-tarjeta`.
-  4. Prueba con Google Wallet en el Android, con el enlace firmado de Mario.
-  5. Prueba con Apple Wallet: una tarjeta de verdad en el iPhone que se actualiza sola.
-  6. Escáner.
+  1. Cuentas: **Vercel (Diego)**, **Supabase (creado en Frankfurt)** y Apple Developer (Diego, 22/12/2026). PR #2 (web) fusionado en `main`. La web de Mario con panel conectado está en `codex/repi-panel-supabase`: se compara con la de `main` en la vista previa de Vercel antes de decidir.
+  2. Revisar y fusionar `feature/alta-escaner` (Mario): web, panel, alta, tarjeta web, escáner y núcleo.
+  3. Configurar las dos variables públicas de Supabase en Vercel y probar el alta por correo.
+  4. Probar alta y escáner en el iPhone y el Android.
+  5. Google Wallet en el Android, con las claves de Diego.
+  6. Apple Wallet: firmar el `.pkpass` y que se actualice solo.
 - **Siguiente (negocio):** activar la renovación automática del dominio. La marca queda aplazada.
 - **Bloqueos:** Apple Developer (se paga el 22/12/2026).
 
@@ -73,12 +73,43 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 | 21/12/2026 | **Marca aplazada:** no se registra en la OEPM hasta ver que el negocio funciona | Ahorrar ~300 € al principio. Riesgo asumido: otro podría solicitarla antes |
 | 21/12/2026 | Correo principal de la empresa: **ventas@somosrepi.com** (botones de la web) | |
 | 19/12/2026 | **Los commits van solo a nombre de quien los hace.** Sin `Co-Authored-By` de la IA ni "Generated with…". Desactivado para Claude Code en `.claude/settings.json` | Decisión de Diego |
+| 22/12/2026 | El alta, la tarjeta web y el escáner llaman a funciones de la base de datos con la clave **publicable**, en lugar de usar la clave secreta de Supabase en el servidor. *Propuesta de Mario, a confirmar por Diego* | Un secreto menos que guardar. El rol público no lee ninguna tabla: cada función exige el código de la tarjeta o el token del empleado |
 
 ---
 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 22/12/2026 · Mario (con Claude) · Alta del cliente y escáner
+
+- Rama `feature/alta-escaner`: une `codex/repi-panel-supabase` (web y panel) con `feature/nucleo-tarjeta`, así que con revisar esta basta.
+- **Alta** en `/t/{slug}`: nombre, cumpleaños opcional y casilla de avisos sin marcar. Crea la tarjeta y lleva a `/tarjeta/{código}`.
+- **Tarjeta web** en `/tarjeta/{código}`: sellos, premio y QR. Se actualiza sola mientras está abierta. Sirve en cualquier móvil, sin esperar a Wallet.
+- **Escáner** en `/escanear/{token}`: abre la cámara, lee el QR y pone el sello solo. Si hay premio pendiente, pregunta si se canjea.
+- **Panel:** pestaña nueva "Mostrador" con el cartel para imprimir y los enlaces de escáner por empleado (crear, copiar y desactivar).
+- **Google Wallet:** botón "Guardar en Google Wallet" en la tarjeta y actualización de los sellos al escanear. Solo aparece si están las dos claves `GOOGLE_*` en el servidor. **Sin probar con Google de verdad**: las credenciales las tiene Diego. Los sellos puestos a mano desde el panel todavía no llegan a Google Wallet.
+- **Base de datos:** migración `20261222000000_alta_y_escaner.sql`, aplicada en Supabase el 22/12/2026 y comprobados los permisos. No volver a aplicarla.
+- **Supabase Auth:** Site URL en https://somosrepi.com y retorno permitido a `/panel` en somosrepi.com y en localhost:3000.
+- **Vercel:** el GitHub de Mario ya está unido a la cuenta de otro proyecto suyo, así que no puede abrir una cuenta Hobby aparte con él. La vía más simple es que Diego revise y fusione en su Vercel.
+- `/privacidad` es un **borrador**: falta el titular y la revisión de un profesional antes del primer piloto.
+- Probado con una base Postgres de prueba y un navegador con cámara simulada: alta, sello, freno al doble sello, premio, canje y enlace desactivado. `npm run lint`, tipos, 13 pruebas y build pasan. Falta probarlo en el iPhone y el Android.
+- **Siguiente:** poner las variables en Vercel, probar en los dos móviles y, con las claves de Diego, Google Wallet.
+
+### 21/12/2026 · Mario · Panel conectado
+
+- Creada la organización gratuita Repi y el proyecto en Frankfurt. Aplicadas la migración inicial de `feature/nucleo-tarjeta` sin cambios y la del panel.
+- Probado el aislamiento de dos negocios con RLS. Comprobados el inicio y cierre de sesión, el alta de un negocio, la edición de la tarjeta, el alta de cliente y el sellado con un usuario temporal ya retirado.
+- `/panel` usa Supabase. `/panel/demo` conserva la simulación local. Las tarjetas del panel son web, sin emisión de pases Wallet.
+- Actualizados el avatar y la biografía de Instagram. La comunicación pública ofrece diseños para toda España.
+- Pendiente de revisión con Diego, configuración de Vercel y verificación del correo de alta en el dominio definitivo.
+
+### 21/12/2026: Mario
+
+- Integrada la portada con el símbolo de Repi, QR 3D con Three.js, simulador de sellos y calculadora. Contacto de prueba por correo a ventas@somosrepi.com, pendiente de verificar el reenvío.
+- Panel en /panel con ejemplos, editor de tarjeta, clientes, sellos, canjes e historial. Los cambios se guardan en localStorage solo para la demo. No introducir datos reales.
+- Se conservan las rutas del alta y del escáner. Sin publicación ni cambios de infraestructura.
+- Siguiente paso: revisar con Diego, conectar autenticación y datos por negocio en Supabase con RLS y probar Wallet.
 
 ### 21/12/2026: Diego
 
@@ -98,6 +129,17 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - Rama de Mario `feature/nucleo-tarjeta` vista: esquema de Supabase con RLS, lógica de sellos, tarjeta de Google con enlace firmado y `pass.json` de Apple, con pruebas. Pendiente de PR y revisión.
 - Quitado el pacto de socios de las tareas (decisión de Diego).
 - **Siguiente:** Diego crea las cuentas de Vercel y Supabase (hoy) y Apple Developer (22/12/2026); publicar la web en Vercel.
+
+### 21/12/2026: Mario (con Claude)
+
+- Rama `feature/nucleo-tarjeta`, desde `main`. **No toca la web ni el panel** (esos siguen en `codex/repi-web-panel`).
+- **Base de datos:** `supabase/migrations/20261221000000_initial_schema.sql` con las 10 tablas de `docs/ARQUITECTURA.md` (sección 4), RLS en todas, funciones `is_business_member` e `is_business_owner`, y triggers que comprueban que el `business_id` cuadra con el de la tarjeta. Los miembros solo **leen** clientes, tarjetas e historial: sellos y canjes los escribe el servidor, para que las reglas antitrampas estén en un único sitio. Sin probar contra Supabase todavía (no hay cuenta).
+- **Lógica de sellos** en `src/lib/stamps/rules.ts`: sumar sello con tiempo mínimo entre sellos, premio al completar (la tarjeta vuelve a 0 y suma un premio), canjear y texto de progreso. Funciones puras, sin base de datos.
+- **Google Wallet** en `src/lib/wallet/google/loyalty.ts`: clase por negocio, objeto por cliente y enlace "Guardar en Google Wallet" firmado (JWT RS256 con `node:crypto`, sin dependencias nuevas). Falta la API para actualizar los sellos después.
+- **Apple Wallet** en `src/lib/wallet/apple/pass-json.ts`: el `pass.json` (storeCard con QR, sellos, premio y campo de mensajes). Falta firmar el `.pkpass` (passkit-generator + certificado) y el servicio web.
+- **Pruebas:** `npm test` (11 pruebas con el runner de Node, sin dependencias). Añadido a `npm run check` y a GitHub Actions. Para que TypeScript acepte importar `./rules.ts` se activó `allowImportingTsExtensions` en `tsconfig.json`.
+- Lint y tipos pasan. `npm run build` solo falla sin internet por las fuentes de Google (no es de esta rama).
+- **Siguiente:** cuando Diego tenga la cuenta de Supabase, aplicar la migración y probar RLS con dos negocios. Con la cuenta de Google Wallet, crear la cuenta de servicio y probar el enlace en el Android. Con Apple Developer, firmar el primer `.pkpass`.
 
 ### 20/12/2026: Diego
 

@@ -1,0 +1,110 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.box {
+  display: grid;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 26px);
+  min-width: 0;
+}
+.poster {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px 20px;
+  color: #101c38;
+  background: #fff;
+}
+.poster strong {
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.poster img {
+  width: min(100%, 220px);
+  height: auto;
+}
+.poster b {
+  font-size: 18px;
+}
+.poster small {
+  color: #586987;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.row input {
+  flex: 1 1 160px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #c8d3e6;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.hint {
+  color: var(--muted);
+}
+.hint span {
+  overflow-wrap: anywhere;
+}
+.links {
+  display: grid;
+}
+.links li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+}
+.links a {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+.links button {
+  width: 44px;
+  height: 44px;
+}
+
+/* Al imprimir solo sale el cartel, a tamaño de hoja. */
+@media print {
+  :global(body):has(.poster) {
+    visibility: hidden;
+  }
+  .poster {
+    visibility: visible;
+    position: fixed;
+    inset: 0;
+    align-content: center;
+    gap: 8mm;
+    border: 0;
+  }
+  .poster strong {
+    font-size: 48pt;
+  }
+  .poster p {
+    font-size: 20pt;
+  }
+  .poster img {
+    width: 100mm;
+  }
+  .poster b {
+    font-size: 26pt;
+  }
+}

@@ -1,31 +1,40 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { connection } from "next/server";
+import { CustomerPage, Loading, Message } from "@/components/customer-page";
+import { rpc, type ScannerInfo } from "@/lib/db";
+import Scanner from "./scanner";
 
 export const metadata: Metadata = {
   title: "Escáner",
   // El enlace del escáner es secreto: que no salga en buscadores.
   robots: { index: false, follow: false },
+  referrer: "no-referrer",
 };
 
 // Escáner del empleado (en producción irá en app.somosrepi.com/escanear/{token}).
-// Abrirá la cámara, leerá la tarjeta del cliente y sumará el sello.
 export default function ScannerPage({ params }: PageProps<"/escanear/[token]">) {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-      <h1 className="text-3xl font-bold">Escáner</h1>
-      <Suspense fallback={<p className="text-zinc-500">Cargando…</p>}>
-        {params.then(({ token }) => (
-          <ScannerPlaceholder token={token} />
-        ))}
-      </Suspense>
-    </main>
+    <Suspense fallback={<Loading />}>
+      {params.then(({ token }) => (
+        <Open token={token} />
+      ))}
+    </Suspense>
   );
 }
 
-function ScannerPlaceholder({ token }: { token: string }) {
+async function Open({ token }: { token: string }) {
+  await connection();
+  let info: ScannerInfo | null;
+  try {
+    info = await rpc<ScannerInfo | null>("scan_info", { token });
+  } catch {
+    return <Message title="Vuelve a intentarlo">No hemos podido abrir el escáner. Recarga la página en un momento.</Message>;
+  }
+  if (!info) return <Message title="Este enlace ya no funciona">Pide uno nuevo a la persona responsable del negocio.</Message>;
   return (
-    <p className="text-zinc-500">
-      Escáner del enlace <code>{token.slice(0, 6)}…</code>. En construcción.
-    </p>
+    <CustomerPage>
+      <Scanner token={token} info={info} />
+    </CustomerPage>
   );
 }

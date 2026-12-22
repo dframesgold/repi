@@ -1,284 +1,460 @@
-// Web pública (somosrepi.com).
-// Textos y precios provisionales: se ajustan cuando cerremos el precio y la marca.
-import {
-  BellRing,
-  Cake,
-  ChartColumnIncreasing,
-  Gift,
-  MessageCircle,
-  ScanLine,
-  Star,
-  Store,
-} from "lucide-react";
-import { WalletCardMock } from "@/components/wallet-card-mock";
-import { contactHref, site } from "@/lib/site";
-
-const steps = [
-  {
-    title: "Ponemos tu cartel con QR",
-    text: "Te dejamos la tarjeta configurada con tu logo y tu premio, y un cartel para el mostrador.",
-  },
-  {
-    title: "Tu cliente lo escanea",
-    text: "Con la cámara del móvil. En 10 segundos tiene tu tarjeta en Apple Wallet o Google Wallet. Sin descargar nada.",
-  },
-  {
-    title: "Cada visita, un sello",
-    text: "Tu empleado la escanea con su móvil. Al completar la tarjeta, premio. Y el móvil del cliente le recuerda volver.",
-  },
-];
-
-const features = [
-  {
-    icon: Gift,
-    title: "Sellos y premios",
-    text: "10 cafés, el siguiente gratis. 5 cortes, un descuento. Tú decides el premio.",
-  },
-  {
-    icon: BellRing,
-    title: "Avisos en su móvil",
-    text: "«Te falta 1 sello», «Te echamos de menos». Llegan solos a la pantalla de bloqueo.",
-  },
-  {
-    icon: Cake,
-    title: "Cumpleaños",
-    text: "Un regalo el día de su cumpleaños para que se acuerden de ti.",
-  },
-  {
-    icon: Star,
-    title: "Más reseñas en Google",
-    text: "Después de su visita, le pedimos que te deje una reseña.",
-  },
-  {
-    icon: ChartColumnIncreasing,
-    title: "Informe cada mes",
-    text: "Cuántos clientes han vuelto y cuánto te ha traído. Por email, sin entrar en ningún panel.",
-  },
-  {
-    icon: ScanLine,
-    title: "Sin aparatos",
-    text: "Tus empleados sellan con su propio móvil. No hace falta comprar nada.",
-  },
-];
-
-const sectors = [
-  "Cafeterías",
-  "Barberías",
-  "Peluquerías",
-  "Uñas y estética",
-  "Restaurantes",
-  "Panaderías",
-  "Lavacoches",
-  "Gimnasios y estudios",
-];
-
-const faqs = [
-  {
-    q: "¿Mis clientes tienen que descargarse una app?",
-    a: "No. La tarjeta se guarda en la cartera que ya viene en el móvil: Apple Wallet en iPhone y Google Wallet en Android.",
-  },
-  {
-    q: "¿Funciona en Android?",
-    a: "Sí. Funciona en Samsung, Xiaomi y casi cualquier Android con Google Wallet, y en todos los iPhone recientes.",
-  },
-  {
-    q: "¿Qué datos pedís a mis clientes?",
-    a: "Solo su nombre y el día de su cumpleaños. Ni teléfono ni email. Los datos se guardan en servidores de la Unión Europea.",
-  },
-  {
-    q: "¿Tengo que comprar algún aparato?",
-    a: "No. Tus empleados escanean la tarjeta con su propio móvil.",
-  },
-  {
-    q: "¿Quién me lo configura?",
-    a: "Nosotros. Vamos a tu local en Madrid, lo dejamos funcionando y te damos soporte por WhatsApp.",
-  },
-];
+import Image from "next/image";
+import Link from "next/link";
+import { site } from "@/lib/site";
+import { LandingEffects } from "./landing/effects";
+import "./landing/landing.css";
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col">
-      {/* Cabecera */}
-      <header className="sticky top-0 z-20 border-b border-ink/5 bg-paper/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <a href="#" className="text-2xl font-black tracking-tight text-ink">
-            repi<span className="text-stamp">.</span>
-          </a>
-          <nav className="hidden items-center gap-8 text-sm text-ink/70 md:flex">
-            <a href="#como-funciona" className="hover:text-ink">
-              Cómo funciona
-            </a>
-            <a href="#funciones" className="hover:text-ink">
-              Funciones
-            </a>
-            <a href="#preguntas" className="hover:text-ink">
-              Preguntas
-            </a>
-          </nav>
-          <a
-            href={contactHref}
-            className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-stamp"
-          >
-            Pruébalo gratis
-          </a>
-        </div>
+    <div className="repiLanding">
+      <svg
+        style={{ position: "absolute", width: 0, height: 0 }}
+        aria-hidden="true"
+      >
+        <defs>
+          <symbol id="arrow" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M5 5h14v14" />
+          </symbol>
+          <symbol id="down" viewBox="0 0 24 24">
+            <path d="M12 3v18m-8-8 8 8 8-8" />
+          </symbol>
+          <symbol id="cup" viewBox="0 0 32 32">
+            <path d="M4 10h19v7a9.5 9.5 0 0 1-19 0zm19 1h2a5 5 0 0 1-2 10h-1M4 29h20M10 6l1-3m5 3 1-3" />
+          </symbol>
+          <symbol id="cut" viewBox="0 0 32 32">
+            <circle cx="7" cy="8" r="4.5" />
+            <circle cx="7" cy="24" r="4.5" />
+            <path d="M10 11 28 26M10 21 28 6" />
+          </symbol>
+          <symbol id="drop" viewBox="0 0 32 32">
+            <path d="M16 2Q5 15 5 19a11 11 0 0 0 22 0Q27 15 16 2zM10 19q0 4 4 5" />
+          </symbol>
+          <symbol id="check" viewBox="0 0 24 24">
+            <path d="M4 13l5 5L20 6" />
+          </symbol>
+          <symbol id="v" viewBox="0 0 100 100">
+            <path
+              fill="currentColor"
+              fillRule="evenodd"
+              stroke="none"
+              d="M48 4H58L46 26C35 27 26 37 26 50C26 63 36 74 50 74C62 74 72 65 74 54L96 42V50A46 46 0 1 1 48 4ZM37 50A13 13 0 1 0 63 50A13 13 0 1 0 37 50ZM57 31L69 9Q71 5 76 5H98L86 27Q84 31 79 31Z"
+            />
+          </symbol>
+          <symbol id="next" viewBox="0 0 24 24">
+            <path d="M3 12h17M13 5l7 7-7 7" />
+          </symbol>
+          <symbol id="up" viewBox="0 0 24 24">
+            <path d="M12 21V3M4 11l8-8 8 8" />
+          </symbol>
+          <symbol id="pin" viewBox="0 0 24 24">
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.6" />
+          </symbol>
+          <symbol id="gift" viewBox="0 0 24 24">
+            <path d="M3 8h18v4H3zM5 12v9h14v-9M12 21V8C1 8 8-3 12 8c5-11 11 0 0 0" />
+          </symbol>
+          <symbol id="redo" viewBox="0 0 24 24">
+            <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+          </symbol>
+          <symbol id="nail" viewBox="0 0 32 32">
+            <path d="M5 3h7v10H5zM4 13h9q2 0 2 3v12H2V16q0-3 2-3Zm15 3c5-1 5-2 6-8 1 6 1 7 6 8-5 1-5 2-6 7-1-5-1-6-6-7Z" />
+          </symbol>
+        </defs>
+      </svg>
+      <div id="inicio"></div>
+      <header>
+        <a href="#inicio" className="brand" aria-label="Repi, inicio">
+          <svg>
+            <use href="#v" />
+          </svg>
+          Repi
+        </a>
+        <nav id="links">
+          <a href="#como">Cómo funciona</a>
+          <a href="#demo">Simulador</a>
+          <a href="#precio">Calculadora</a>
+          <a href="#preguntas">Preguntas</a>
+        </nav>
+        <a href="#contacto" className="button dark">
+          Pedir demo{" "}
+          <svg>
+            <use href="#arrow" />
+          </svg>
+        </a>
+        <button
+          id="menu"
+          aria-label="Menú"
+          aria-expanded="false"
+          aria-controls="links"
+        >
+          <i></i>
+          <i></i>
+        </button>
       </header>
-
-      <main className="flex-1">
-        {/* Portada */}
-        <section className="mx-auto grid max-w-6xl items-center gap-16 px-5 pb-20 pt-14 md:grid-cols-2 md:pt-24">
-          <div>
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-mustard/25 px-3 py-1 text-sm font-medium text-ink">
-              <Store className="size-4" aria-hidden="true" /> Para negocios de barrio en Madrid
-            </p>
-            <h1 className="text-5xl font-black leading-[1.05] tracking-tight text-ink sm:text-6xl">
-              Haz que tus clientes <span className="text-stamp">repitan.</span>
-            </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/75">
-              La tarjeta de sellos de tu negocio, en el móvil de tus clientes. En
-              Apple Wallet y Google Wallet. Sin app, sin papel y sin tarjetas perdidas.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={contactHref}
-                className="rounded-full bg-stamp px-7 py-3.5 text-center font-semibold text-white shadow-lg shadow-stamp/25 transition hover:bg-ink"
-              >
-                Pruébalo gratis 30 días
-              </a>
-              <a
-                href="#como-funciona"
-                className="rounded-full border border-ink/15 px-7 py-3.5 text-center font-semibold text-ink transition hover:border-ink"
-              >
-                Cómo funciona
-              </a>
+      <main>
+        <div className="journey">
+          <div className="stage">
+            <div className="space" aria-hidden="true">
+              <div className="shadow"></div>
+              <Image
+                unoptimized
+                loading="eager"
+                src="/repi-qr.webp"
+                alt=""
+                className="poster"
+                width={800}
+                height={800}
+              />
+              <canvas></canvas>
             </div>
-            <p className="mt-4 text-sm text-ink/55">
-              Te lo dejamos funcionando en tu local. Sin permanencia durante la prueba.
-            </p>
-          </div>
-          <div className="pt-8 md:pt-0">
-            <WalletCardMock />
-          </div>
-        </section>
-
-        {/* Cómo funciona */}
-        <section id="como-funciona" className="scroll-mt-20 bg-ink py-20 text-paper">
-          <div className="mx-auto max-w-6xl px-5">
-            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
-              Así de fácil
-            </h2>
-            <p className="mt-3 max-w-xl text-paper/70">
-              Como la tarjeta de cartón de siempre, pero que no se pierde y le
-              recuerda a tu cliente que vuelva.
-            </p>
-            <ol className="mt-12 grid gap-6 md:grid-cols-3">
-              {steps.map((step, i) => (
-                <li key={step.title} className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
-                  <span className="grid size-10 place-items-center rounded-full bg-stamp text-lg font-black">
-                    {i + 1}
-                  </span>
-                  <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
-                  <p className="mt-2 leading-relaxed text-paper/70">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Funciones */}
-        <section id="funciones" className="scroll-mt-20 py-20">
-          <div className="mx-auto max-w-6xl px-5">
-            <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">
-              Todo para que vuelvan
-            </h2>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {features.map(({ icon: Icon, title, text }) => (
-                <div key={title} className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ink/5">
-                  <Icon className="size-7 text-stamp" aria-hidden="true" />
-                  <h3 className="mt-4 text-lg font-bold text-ink">{title}</h3>
-                  <p className="mt-2 leading-relaxed text-ink/70">{text}</p>
+            <div className="messages">
+              <section className="step intro active">
+                <h1>
+                  Haz que
+                  <br />
+                  <em>
+                    vuelvan<span>.</span>
+                    <svg
+                      viewBox="0 0 360 35"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 27C103 4 262 -8 354 13Q360 16 355 19C240 9 113 20 7 34Q0 35 3 27"
+                        fill="currentColor"
+                        stroke="none"
+                      />
+                    </svg>
+                  </em>
+                </h1>
+                <p>
+                  La tarjeta de sellos de tu negocio en Apple&nbsp;Wallet y
+                  Google&nbsp;Wallet. Sin papel ni apps extra.
+                </p>
+                <div className="commands">
+                  <a className="button primary" href="#demo">
+                    Probar tarjeta{" "}
+                    <svg>
+                      <use href="#arrow" />
+                    </svg>
+                  </a>
+                  <a className="more" href="#como">
+                    Cómo funciona{" "}
+                    <svg>
+                      <use href="#down" />
+                    </svg>
+                  </a>
                 </div>
-              ))}
+              </section>
+              <section className="step explain" inert={true}>
+                <h2>
+                  Del QR <br />
+                  al{" "}
+                  <em>
+                    móvil<span>.</span>
+                  </em>
+                </h2>
+                <ol>
+                  <li>
+                    <b>Tu cliente escanea el QR</b> del mostrador y guarda tu
+                    tarjeta en el móvil.
+                  </li>
+                  <li>
+                    <b>Tú añades un sello</b> con el móvil del negocio cada vez
+                    que vuelve.
+                  </li>
+                  <li>
+                    <b>Al completar la tarjeta</b>, se lleva el premio que tú
+                    elijas.
+                  </li>
+                </ol>
+                <a href="#demo" className="button primary">
+                  Probar un sello{" "}
+                  <svg>
+                    <use href="#down" />
+                  </svg>
+                </a>
+              </section>
+              <section className="step simulate" inert={true}>
+                <h2>
+                  Tu propia <br />
+                  <em>
+                    tarjeta<span>.</span>
+                  </em>
+                </h2>
+                <div
+                  className="sectors"
+                  role="group"
+                  aria-label="Tipo de negocio"
+                >
+                  <button aria-pressed="true">Cafetería</button>
+                  <button aria-pressed="false">Barbería</button>
+                  <button aria-pressed="false">Lavadero</button>
+                  <button aria-pressed="false">Estética</button>
+                </div>
+                <label className="personal">
+                  Nombre del negocio
+                  <input
+                    id="custom"
+                    maxLength={24}
+                    autoComplete="off"
+                    placeholder="Buena Taza"
+                  />
+                </label>
+                <p id="explain">
+                  Añade el último sello y prueba a canjear el premio.
+                </p>
+                <div className="commands">
+                  <button id="stamp" className="button primary">
+                    Añadir sello{" "}
+                    <svg>
+                      <use href="#cup" />
+                    </svg>
+                  </button>
+                  <button id="reset">
+                    <svg>
+                      <use href="#redo" />
+                    </svg>
+                    Reiniciar
+                  </button>
+                </div>
+                <a className="request" href="#contacto">
+                  Quiero una demo para mi negocio{" "}
+                  <svg>
+                    <use href="#arrow" />
+                  </svg>
+                </a>
+              </section>
+            </div>
+            <div id="wallet" inert={true}>
+              <div className="device" aria-hidden="true">
+                <div className="screen">
+                  <div className="island"></div>
+                  <div className="clock">9:41</div>
+                  <svg className="status" viewBox="0 0 46 12">
+                    <path d="M1 10V9m3 1V7m3 3V5m3 5V3M15 5q5-5 10 0m-8 2q3-3 6 0m-4 2h2" />
+                    <rect x="30" y="3" width="12" height="7" rx="1.5" />
+                    <path d="M45 6v1M33 6.5h6" strokeWidth="2.6" />
+                  </svg>
+                  <strong>Wallet</strong>
+                  <div className="barcode"></div>
+                </div>
+              </div>
+              <div className="cardPivot">
+                <div className="walletCard">
+                  <div className="cardTop">
+                    <div className="shop">Buena Taza</div>
+                    <svg>
+                      <use href="#cup" />
+                    </svg>
+                  </div>
+                  <div className="tapestry" aria-hidden="true"></div>
+                  <div className="seals"></div>
+                  <div className="cardBottom">
+                    <span id="prize">Un café gratis</span>
+                    <strong id="score" aria-live="polite">
+                      7 / 8
+                    </strong>
+                  </div>
+                </div>
+              </div>
+              <div className="notice" role="status">
+                <svg>
+                  <use href="#v" />
+                </svg>
+                <div>
+                  <b>Buena Taza</b>
+                  <span id="msg">Te queda un sello para tu café gratis.</span>
+                </div>
+              </div>
+              <small>Simulación · Sin valor de canje</small>
+            </div>
+            <div className="rail">
+              <a className="scroll" aria-label="Cómo funciona" href="#como">
+                <svg>
+                  <use href="#down" />
+                </svg>
+                <span>Desliza para explorar</span>
+              </a>
+              <div className="position">
+                <span>01</span>
+                <div className="bar">
+                  <i></i>
+                </div>
+                03
+              </div>
+              <button id="motion" aria-pressed="true" aria-label="Movimiento">
+                <svg className="pause" viewBox="0 0 24 24">
+                  <path d="M8 5v14M16 5v14" />
+                </svg>
+                <svg className="play" viewBox="0 0 24 24">
+                  <path d="m7 4 12 8-12 8Z" />
+                </svg>
+                <span>Movimiento</span>
+              </button>
             </div>
           </div>
-        </section>
-
-        {/* Para quién */}
-        <section className="pb-20">
-          <div className="mx-auto max-w-6xl px-5">
-            <h2 className="text-2xl font-black tracking-tight text-ink sm:text-3xl">
-              Pensado para negocios donde los clientes vuelven
+          <div id="como"></div>
+          <div id="demo"></div>
+        </div>
+        <section id="precio" className="sheet">
+          <div>
+            <h2>
+              ¿Te salen
+              <br />
+              <em>las cuentas?</em>
             </h2>
-            <ul className="mt-6 flex flex-wrap gap-3">
-              {sectors.map((sector) => (
-                <li
-                  key={sector}
-                  className="rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-medium text-ink"
-                >
-                  {sector}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Oferta */}
-        <section className="px-5 pb-20">
-          <div className="mx-auto max-w-6xl rounded-[2rem] bg-stamp px-6 py-14 text-center text-white sm:px-12">
-            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
-              El primer mes, gratis
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">
-              Sin tarjeta de crédito. Y precio especial para los 20 primeros negocios
-              de Madrid.
+            <p>
+              Ajusta la cuota y el margen de cada visita para ver cuántas
+              visitas extra cubrirían el coste de Repi.
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a
-                href={contactHref}
-                className="rounded-full bg-white px-7 py-3.5 font-semibold text-stamp transition hover:bg-ink hover:text-white"
-              >
-                Quiero probarlo
-              </a>
-              <span className="inline-flex items-center gap-2 text-sm text-white/85">
-                <MessageCircle className="size-4" aria-hidden="true" /> Te respondemos
-                en menos de 24 horas
+            <small>Ejemplo por local, sin IVA. La cuota es orientativa.</small>
+          </div>
+          <div className="calculator">
+            <label htmlFor="cost">
+              Cuota mensual <output id="monthly">40 €</output>
+            </label>
+            <input
+              id="cost"
+              type="range"
+              min="10"
+              max="100"
+              step="1"
+              defaultValue="40"
+            />
+            <label htmlFor="profit">
+              Margen por visita extra <output id="euros">2,00 €</output>
+            </label>
+            <input
+              id="profit"
+              type="range"
+              min="0.5"
+              max="25"
+              step=".5"
+              defaultValue="2"
+            />
+            <small>
+              Resta del ticket los costes variables y el coste medio del premio.
+            </small>
+            <div className="total" aria-live="polite">
+              <strong id="visits">20</strong>
+              <span>
+                visitas extra al mes
+                <br />
+                para cubrir la cuota
               </span>
             </div>
+            <small>
+              Es una estimación. Solo cuentan las visitas que no se habrían
+              producido sin la tarjeta.
+            </small>
           </div>
         </section>
-
-        {/* Preguntas */}
-        <section id="preguntas" className="scroll-mt-20 pb-24">
-          <div className="mx-auto max-w-3xl px-5">
-            <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">
-              Preguntas frecuentes
+        <section id="preguntas" className="sheet">
+          <div>
+            <h2>
+              ¿Te quedan
+              <br /> <em>dudas?</em>
             </h2>
-            <div className="mt-8 divide-y divide-ink/10 rounded-3xl bg-white px-6 ring-1 ring-ink/5">
-              {faqs.map((faq) => (
-                <details key={faq.q} className="group py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink">
-                    {faq.q}
-                    <span className="text-xl text-stamp transition group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 leading-relaxed text-ink/70">{faq.a}</p>
-                </details>
-              ))}
-            </div>
+            <a href="#demo" className="button dark">
+              Volver a la demo{" "}
+              <svg>
+                <use href="#arrow" />
+              </svg>
+            </a>
+          </div>
+          <div className="answers">
+            <details>
+              <summary>¿Hace falta descargar una app?</summary>
+              <p>
+                El cliente guarda la tarjeta en Apple Wallet en iPhone o en
+                Google Wallet en Android. Si ya tiene una cartera compatible, no
+                necesita instalar nada más.
+              </p>
+            </details>
+            <details>
+              <summary>¿Necesito un lector para sellar?</summary>
+              <p>
+                Solo necesitas un móvil con cámara y conexión a internet. El
+                equipo escanea el código de la tarjeta al cobrar y confirma la
+                visita.
+              </p>
+            </details>
+            <details>
+              <summary>¿Quién elige el premio?</summary>
+              <p>
+                Tú eliges el regalo y cuántas compras hacen falta. Puede ser un
+                café, un descuento o un servicio extra.
+              </p>
+            </details>
+            <details>
+              <summary>¿Ya puedo usar Repi en mi negocio?</summary>
+              <p>
+                Preparamos diseños para toda España. Ya puedes probar los sellos
+                y el canje en el simulador y{" "}
+                <a href="#contacto">pedir una demo personalizada</a>. El QR de
+                portada es una animación y no emite tarjetas reales.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="contacto" className="sheet">
+          <div>
+            <h2>
+              ¿Probamos
+              <br />
+              en tu{" "}
+              <em>
+                local<span>?</span>
+              </em>
+            </h2>
+          </div>
+          <div>
+            <p>
+              Trabajamos con negocios de toda España. Cuéntanos cómo se llama tu
+              negocio y qué premio tienes en mente. Te enseñaremos cómo quedaría
+              tu tarjeta.
+            </p>
+            <a
+              className="button primary"
+              id="mail"
+              href={`mailto:${site.contactEmail}`}
+            >
+              Pedir demo por email{" "}
+              <svg>
+                <use href="#arrow" />
+              </svg>
+            </a>
+            <a className="address" href={`mailto:${site.contactEmail}`}>
+              {site.contactEmail}
+            </a>
           </div>
         </section>
       </main>
-
-      <footer className="border-t border-ink/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-ink/60 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-lg font-black text-ink">
-            repi<span className="text-stamp">.</span>
-          </span>
-          <a href={`mailto:${site.contactEmail}`} className="hover:text-ink">
-            {site.contactEmail}
-          </a>
-          <span>© {2026} Repi · Hecho en Madrid</span>
-        </div>
+      <footer>
+        <a href="#inicio" className="brand" aria-label="Repi, inicio">
+          <svg>
+            <use href="#v" />
+          </svg>
+          Repi
+        </a>
+        <Link href="/panel" prefetch={false}>
+          Entrar al panel
+        </Link>
+        <Link href="/panel/demo" prefetch={false}>
+          Ver panel de prueba{" "}
+          <svg>
+            <use href="#arrow" />
+          </svg>
+        </Link>
+        <a href="#inicio">
+          Volver arriba{" "}
+          <svg>
+            <use href="#up" />
+          </svg>
+        </a>
       </footer>
+      <LandingEffects />
     </div>
   );
 }

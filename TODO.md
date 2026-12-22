@@ -55,24 +55,17 @@
 - [x] Invitar a Mario al repositorio.
 - [x] Instalar Node.js, GitHub CLI y git en el ordenador de Diego. (Mario lo hará cuando programe.)
 - [ ] **Vercel (Diego):** vercel.com/signup → "Continue with GitHub" (dframesgold) → plan Hobby (gratis) → importar `repi` → Deploy → dominio somosrepi.com (DNS en Porkbun, sin tocar MX ni el TXT de SPF).
-- [ ] **Supabase (Mario):**
-  1. supabase.com → entrar con GitHub → crear la organización **Repi** (Free) → New project:
-     - nombre `repi`;
-     - región **Central EU (Frankfurt)**;
-     - contraseña de la base de datos generada y guardada en el gestor de contraseñas.
-  2. **Invitar a Diego** a la organización: Organization settings → Team → Invite, como Owner.
-  3. Aplicar la migración `supabase/migrations/20261221000000_initial_schema.sql`, con la CLI de Supabase (`npx supabase link` + `npx supabase db push`) o pegándola en el SQL Editor.
-  4. Probar el RLS con dos negocios de prueba.
-  5. Pasar a Diego por el gestor de contraseñas (no por WhatsApp ni por GitHub):
-     - Project URL;
-     - publishable key (antes "anon");
-     - secret key (antes "service_role").
-     
-     Van en `.env.local` de cada uno y en las variables de entorno de Vercel.
+- [x] Organización Repi y proyecto gratuito `repi` en Frankfurt.
+- [x] Aplicar las dos migraciones y comprobar RLS con dos negocios de prueba.
+- [x] Aplicar `supabase/migrations/20261222000000_alta_y_escaner.sql` (22/12/2026).
+- [x] URL de retorno de Supabase Auth en somosrepi.com.
+- [ ] Guardar la contraseña de la base de datos en el gestor de contraseñas. De momento está en el archivo local privado de Mario.
+- [ ] Acordar con Mario el acceso de Diego a la organización Repi.
+- [ ] Configurar en Vercel las variables públicas de la web y la URL de retorno de Supabase Auth. Ver `docs/ARQUITECTURA.md`.
 - [ ] **Gestor de contraseñas compartido** con Mario (Bitwarden, gratis para 2 personas): ahí van todas las contraseñas y claves.
 - [ ] Resend (emails): más adelante.
 - [x] Crear el proyecto Next.js (esqueleto con las 4 pantallas, API de prueba y comprobación automática en GitHub). PR #1 fusionado el 20/12/2026.
-- [ ] Conectarlo a Supabase y desplegarlo en Vercel (hacen falta las cuentas).
+- [ ] Probar el flujo de registro en el despliegue de Vercel.
 - [ ] Conseguir un iPhone y un Android (mejor Samsung y Xiaomi) para pruebas.
 - Las fases 1 a 4 (tarjeta de sellos, mensajes, cobros y extras) están en `docs/ARQUITECTURA.md`.
 
@@ -83,8 +76,8 @@
 Cada negocio es el **responsable** de los datos de sus clientes. Nosotros somos el **encargado del tratamiento**: guardamos y usamos esos datos por cuenta del negocio.
 
 - [ ] Decidir qué datos pedimos: los mínimos (nombre y cumpleaños, sin teléfono ni email).
-- [ ] Poner una casilla de consentimiento para recibir avisos y ofertas al añadir la tarjeta (lo exige la ley de comercio electrónico, LSSI).
-- [ ] Política de privacidad para el cliente final, visible al añadir la tarjeta.
+- [x] Poner una casilla de consentimiento para recibir avisos y ofertas al añadir la tarjeta (lo exige la ley de comercio electrónico, LSSI).
+- [ ] Política de privacidad para el cliente final: borrador en `/privacidad`, enlazado en el alta. Falta el titular y revisarlo.
 - [ ] Contrato de encargado del tratamiento (art. 28 RGPD) con cada negocio, dentro de los términos que aceptan al darse de alta.
 - [ ] Lista de proveedores que tocan datos (hosting, Apple, Google, Stripe, email).
 - [ ] Registro de actividades de tratamiento (un documento interno).
@@ -97,7 +90,10 @@ Cada negocio es el **responsable** de los datos de sus clientes. Nosotros somos 
 
 ## 3. Correo, web, WhatsApp Business y banco
 
-- [ ] Web sencilla mientras no tengamos la nuestra: Framer o Carrd.
+- [x] Preparar la web de Repi con demo y calculadora en Next.js.
+- [x] Prototipo de panel con clientes ficticios, tarjeta, sellos, canjes y estadísticas locales.
+- [ ] Verificar el buzón ventas@somosrepi.com antes de publicar y revisar el piloto.
+- [x] Conectar el panel con autenticación y Supabase con aislamiento por negocio.
 - [x] Correo con el dominio: creado el 20/12/2026 en somosrepi.com con el reenvío de correo de Porkbun.
 - [ ] Más adelante, si hace falta enviar desde @somosrepi.com con buena entregabilidad o tener Drive compartido: **Google Workspace** (unos 7-8 € al mes por persona) o Zoho Mail (tiene plan gratis).
   - Dos usuarios (el mío y el de Mario) y **ventas@somosrepi.com** (el correo principal) como grupo gratis que llega a los dos.
