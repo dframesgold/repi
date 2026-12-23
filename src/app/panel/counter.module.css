@@ -82,6 +82,64 @@
   height: 44px;
 }
 
+/* Pestaña "Avisos" */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 650;
+}
+.switch input {
+  width: 22px;
+  height: 22px;
+  accent-color: #1c50eb;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #c8d3e6;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  resize: vertical;
+}
+.field input {
+  max-width: 120px;
+}
+.preview {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #eef3ff;
+  overflow-wrap: anywhere;
+}
+.stats {
+  display: grid;
+}
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.stats dd {
+  font-size: 26px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Al imprimir solo sale el cartel, a tamaño de hoja. */
 @media print {
   :global(body):has(.poster) {

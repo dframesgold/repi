@@ -25,16 +25,17 @@ export default function PrivacyPage() {
         <h2>Para qué</h2>
         <p>
           Para llevar la cuenta de tus sellos y premios. Solo te enviaremos avisos y ofertas si marcaste la casilla, que
-          es opcional.
+          es opcional. Puedes quitarla cuando quieras desde la página de tu tarjeta.
         </p>
         <h2>Dónde</h2>
         <p>
           La base de datos está en Fráncfort, en la Unión Europea. Si guardas la tarjeta en Google Wallet, Google recibe
-          tu nombre, tus sellos y el nombre del negocio.
+          tu nombre, tus sellos y el nombre del negocio. Si la guardas en Apple Wallet, le mandamos a Apple un aviso sin
+          datos tuyos cada vez que cambia. Los avisos que aceptas recibir pasan por Google si usas Google Wallet.
         </p>
         <h2>Tus derechos</h2>
         <p>
-          Puedes pedir ver, corregir o borrar tus datos, o dejar de recibir avisos, en el propio negocio o escribiendo a{" "}
+          Puedes pedir ver, corregir o borrar tus datos en el propio negocio o escribiendo a{" "}
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. También puedes reclamar ante la Agencia
           Española de Protección de Datos (aepd.es).
         </p>

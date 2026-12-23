@@ -22,11 +22,18 @@ test("convierte el color", () => {
 test("pass.json con QR, sellos y servicio web", () => {
   const p = buildPassJson(config, card);
   assert.equal(p.barcodes[0].message, "secret123");
-  assert.equal(p.storeCard.primaryFields[0].value, "7/10");
+  assert.equal(p.storeCard.headerFields[0].value, "7/10");
   assert.equal(p.webServiceURL, config.webServiceURL);
   assert.equal(p.passTypeIdentifier, "pass.com.somosrepi.loyalty");
 });
 
 test("rechaza un token demasiado corto", () => {
   assert.throws(() => buildPassJson(config, { ...card, authToken: "corto" }));
+});
+
+test("solo notifica cuando hay un aviso", () => {
+  const [none] = buildPassJson(config, card).storeCard.backFields;
+  assert.equal("changeMessage" in none, false);
+  const [message] = buildPassJson(config, { ...card, latestMessage: "Hola, Laura" }).storeCard.backFields;
+  assert.deepEqual(message, { key: "message", label: "Último mensaje", value: "Hola, Laura", changeMessage: "%@" });
 });

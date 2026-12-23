@@ -250,7 +250,7 @@ Los **secretos** (claves de Stripe, Supabase y Resend, certificado de Apple, JSO
 - [x] Cartel con el QR (se imprime o se guarda en PDF desde el navegador).
 - [x] Página de alta y tarjeta web para cualquier móvil.
 - [ ] Botón de Google Wallet: hecho, falta probarlo con las claves reales.
-- [ ] Botón de Apple Wallet.
+- [ ] Botón de Apple Wallet: hecho, falta el certificado y probarlo (`docs/APPLE_WALLET.md`).
 - [x] Escáner: sumar sello, canjear premio y antitrampas.
 - [ ] La tarjeta se actualiza sola al sellar (APNs en Apple, API en Google).
 - [ ] Estadísticas básicas en el panel.
@@ -261,7 +261,7 @@ Los **secretos** (claves de Stripe, Supabase y Resend, certificado de Apple, JSO
 ### Fase 2: Mensajes y que vuelvan (semanas 6-8)
 
 - [ ] Mensajes manuales a todos o a un grupo.
-- [ ] Mensajes automáticos (bienvenida, te echamos de menos, casi premio, premio esperando, cumpleaños).
+- [ ] Mensajes automáticos (bienvenida, ~~te echamos de menos~~ hecho en `feature/avisos`, casi premio, premio esperando, cumpleaños).
 - [ ] Pedir reseña de Google.
 - [ ] Informe mensual por email con "visitas traídas" y dinero estimado.
 

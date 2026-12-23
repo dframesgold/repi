@@ -2,6 +2,7 @@
 export const site = {
   name: "Repi",
   url: "https://somosrepi.com",
+  appUrl: "https://app.somosrepi.com",
   contactEmail: "ventas@somosrepi.com",
 };
 

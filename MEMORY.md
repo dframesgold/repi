@@ -11,7 +11,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 *Actualizar en cada sesión.*
 
 - **Fase:** 1. Web, panel, alta y escáner fusionados en `main` (PR #5) y publicados en Vercel. Falta probarlos en los móviles.
-- **Última actualización:** 22/12/2026
+- **Última actualización:** 23/12/2026
 - **Reparto:**
   - **Diego + IA:** desarrollo.
   - **Mario:** redes sociales, logo y vídeos.
@@ -29,11 +29,11 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - **Móviles de prueba:** hay un iPhone y un Android.
 - **Correo principal de la empresa:** ventas@somosrepi.com.
 - **Siguiente (desarrollo):**
-  1. Comprobar que el próximo PR de Mario se despliega solo en Vercel, ahora que el repo es público.
-  2. Probar en el iPhone y el Android el alta por correo, el alta del cliente y el escáner.
-  3. Google Wallet en el Android.
-  4. Apple Developer (Diego) y, después, Apple Wallet: firmar el `.pkpass` y que se actualice solo (PR #6).
-  5. Que `app.somosrepi.com` abra el panel directamente (falta un `proxy`).
+  1. **Correos de alta:** el servidor de correo de prueba de Supabase solo escribe a los miembros de la organización. Hasta poner un SMTP propio (Resend con somosrepi.com), ningún negocio de fuera puede confirmar su cuenta.
+  2. Probar en el iPhone y el Android el alta del cliente y el escáner. Google Wallet en el Android.
+  3. Revisar `feature/avisos` (Mario): incluye Apple Wallet (PR #6) y los avisos automáticos. Aplicar **antes** en Supabase `20261222010000_apple_wallet.sql` y `20261222020000_avisos.sql`, en ese orden.
+  4. Comprobar que el PR de Mario se despliega solo en Vercel, ahora que el repo es público.
+  5. Apple Developer (Diego) y activar Apple Wallet con `docs/APPLE_WALLET.md`.
 - **Siguiente (negocio):** activar la renovación automática del dominio. La marca queda aplazada.
 - **Bloqueos:** Apple Developer (se paga el 22/12/2026).
 
@@ -83,6 +83,39 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 23/12/2026 · Mario (con Claude) · Al día con `main`
+
+- `feature/avisos` junta el PR #6 y los avisos con lo último de `main`. **Con revisar esta basta.**
+- `app.somosrepi.com` lleva al panel de `somosrepi.com/panel`, con una redirección en `next.config.ts` (no hace falta `proxy`). Así la sesión y los enlaces de confirmación usan un solo dominio. La API y el escáner siguen respondiendo en `app.`.
+- Comprobado en la web publicada: portada, acceso al panel y conexión con la base de datos.
+- Commits de Mario con el correo noreply de GitHub desde hoy.
+- **Siguiente:** SMTP para los correos de alta y prueba en los dos móviles.
+
+### 22/12/2026 · Mario (con Claude) · Avisos automáticos
+
+- Rama `feature/avisos`, encima de `feature/apple-wallet`. **Orden de revisión: #5, #6 y esta.**
+- Primer mensaje automático de la fase 2: "hace tiempo que no vienes". Tarea diaria en `/api/avisos`, entre las 17:00 y las 18:59 según la hora de verano (el plan Hobby no garantiza el minuto).
+- Pestaña "Avisos" en el panel: activarlo, días sin venir (21 por defecto) y texto. Viene **apagado**. Enseña cuántos se enviaron y cuántos clientes volvieron en 14 días.
+- Solo a quien aceptó avisos y tiene la tarjeta en Wallet. Una vez por ausencia. El cliente puede retirar el permiso desde su tarjeta.
+- Cambio sobre `docs/ARQUITECTURA.md` 2.4: de momento son días fijos por negocio, no el ritmo de cada cliente.
+- Migración `20261222020000_avisos.sql`, **sin aplicar en Supabase**. Va después de la de Apple Wallet.
+- Claves nuevas en Vercel: `SUPABASE_SERVICE_ROLE_KEY` y `CRON_SECRET`. Las dos son secretas.
+- Probado con Google simulado: envío, fallo y reintento, y sin repetir. **Sin probar en móviles reales.**
+- **Siguiente:** "te falta un sello" y cumpleaños, con la misma tarea.
+
+### 22/12/2026 · Mario (con Claude) · Apple Wallet
+
+- Rama `feature/apple-wallet`, encima de `feature/alta-escaner`. **Revisar y fusionar primero la otra.**
+- Botón "Añadir a Apple Wallet": genera y firma el `.pkpass` con `passkit-generator`, con la imagen de los sellos.
+- Servicio web para los iPhones en `/api/apple/v1` y aviso por APNs al sellar.
+- Los sellos y canjes hechos a mano en el panel también llegan a Wallet (Apple y Google).
+- El propietario puede borrar a un cliente con todos sus datos.
+- Dependencia nueva: `passkit-generator`, prevista en la arquitectura.
+- Migración `20261222010000_apple_wallet.sql`, **sin aplicar en Supabase**. Pasos para activar todo en `docs/APPLE_WALLET.md`.
+- Probado con certificados de prueba: firma, registro, cambios y descarga. **Sin probar con Apple ni en un iPhone real.** 15 pruebas, linter, tipos y build correctos.
+- Pendiente: al cambiar el color, el premio o el nombre del negocio, las tarjetas ya instaladas no se actualizan hasta el siguiente sello.
+- **Siguiente:** cuenta de Apple Developer y seguir `docs/APPLE_WALLET.md`.
 
 ### 22/12/2026 · Diego (con Claude) · Web de Mario publicada
 

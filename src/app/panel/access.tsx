@@ -4,6 +4,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import Image from "next/image";
 import Counter from "./counter";
+import Reminders from "./reminders";
 import Dashboard from "./dashboard";
 import type { Demo, Program } from "./model";
 import s from "./panel.module.css";
@@ -12,6 +13,7 @@ type Shop = { id: string; name: string };
 export type Change =
   | { action: "edit"; payload: Program }
   | { action: "join"; payload: { name: string } }
+  | { action: "forget"; payload: { id: number | string } }
   | {
       action: "stamp" | "reward";
       payload: {
@@ -27,6 +29,7 @@ export type Connection = {
   exit: () => void;
   switchShop?: () => void;
   counter: ReactNode;
+  reminders: ReactNode;
 };
 
 function Frame({ children }: { children: ReactNode }) {
@@ -134,7 +137,7 @@ function Login({ db }: { db: SupabaseClient }) {
 }
 
 const reasons: Record<string, string> = {
-  owner_only: "Solo el propietario puede editar la tarjeta.",
+  owner_only: "Solo el propietario puede hacer este cambio.",
   too_soon:
     "Aún no ha pasado el intervalo mínimo entre sellos de esta tarjeta.",
   no_reward: "No hay premios disponibles. Actualiza la página.",
@@ -204,13 +207,27 @@ function Shops({ db }: { db: SupabaseClient }) {
     setShops([{ id: data, name }]);
     setShop(data);
   }
+  /** Lleva el sello a la tarjeta del móvil. El sello ya está guardado: si falla, no se avisa. */
+  async function syncWallet(card: number | string) {
+    const { data } = await db.auth.getSession();
+    if (!data.session) return;
+    await fetch("/api/wallet/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` },
+      body: JSON.stringify({ shop, card }),
+    }).catch(() => {});
+  }
   async function save(change: Change): Promise<Demo> {
-    const { error } = await db.rpc("panel_write", { target: shop, ...change });
+    const { error } =
+      change.action === "forget"
+        ? await db.rpc("panel_forget", { target: shop, card: change.payload.id })
+        : await db.rpc("panel_write", { target: shop, ...change });
     if (error)
       throw new Error(
         reasons[error.message] ||
           "No se pudo confirmar el cambio. Recarga antes de repetirlo.",
       );
+    if (change.action === "stamp" || change.action === "reward") void syncWallet(change.payload.id);
     const { data, error: readError } = await db.rpc("panel_read", {
       target: shop,
     });
@@ -227,6 +244,7 @@ function Shops({ db }: { db: SupabaseClient }) {
           save,
           exit,
           counter: <Counter db={db} shop={shop} />,
+          reminders: <Reminders db={db} shop={shop} />,
           switchShop:
             shops && shops.length > 1
               ? () => {

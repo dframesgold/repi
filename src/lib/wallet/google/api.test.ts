@@ -1,7 +1,7 @@
 import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
-import { saveCard, updateCard } from "./api.ts";
+import { notifyCard, saveCard, updateCard } from "./api.ts";
 
 const { privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const sa = {
@@ -54,4 +54,20 @@ test("al sellar solo actualiza, y no pasa nada si no está en Google", async () 
   assert.deepEqual(calls, ["PATCH loyaltyObject/3388.card_abc"]);
   fakeGoogle([]);
   assert.equal(await updateCard(sa, business, card), false);
+});
+
+test("el aviso se manda con notificación", async () => {
+  let sent: { url: string; body: string } | undefined;
+  globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+    if (String(input).includes("oauth2")) return Response.json({ access_token: "t", expires_in: 3600 });
+    sent = { url: String(input), body: String(init?.body) };
+    return Response.json({});
+  }) as typeof fetch;
+  assert.equal(await notifyCard(sa, "3388", "abc", { id: "m1", header: "Café", body: "Hola" }), true);
+  assert.ok(sent?.url.endsWith("/loyaltyObject/3388.card_abc/addMessage"));
+  assert.deepEqual(JSON.parse(sent!.body), {
+    message: { id: "m1", header: "Café", body: "Hola", messageType: "TEXT_AND_NOTIFY" },
+  });
+  globalThis.fetch = (async () => new Response("{}", { status: 404 })) as typeof fetch;
+  assert.equal(await notifyCard(sa, "3388", "abc", { id: "m1", header: "Café", body: "Hola" }), false);
 });

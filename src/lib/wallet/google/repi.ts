@@ -3,7 +3,7 @@
 import { rpc, type CardInfo } from "@/lib/db";
 import { site } from "@/lib/site";
 import { progressLabel } from "@/lib/stamps/rules";
-import { saveCard, updateCard } from "./api";
+import { notifyCard, saveCard, updateCard } from "./api";
 import { buildSaveUrl, serviceAccountFromEnv, type GoogleWalletBusiness, type GoogleWalletCard } from "./loyalty";
 
 export function googleReady() {
@@ -42,16 +42,21 @@ export async function googleSaveUrl(code: string): Promise<string | null> {
   const sa = serviceAccountFromEnv();
   const [business, card] = convert(code, info);
   await saveCard(sa, business, card);
+  // Para saber a quién se le puede avisar. Si falla, la tarjeta funciona igual.
+  await rpc("google_saved", { code }).catch((error) => console.error("No se ha apuntado la tarjeta de Google", error));
   return buildSaveUrl(sa, business, card.serialNumber, [site.url]);
 }
 
-/** Lleva los sellos nuevos a la tarjeta del móvil. Si falla, el sello ya está guardado: solo se apunta. */
+/** Lleva los sellos nuevos a la tarjeta del móvil. */
 export async function syncGoogle(code: string) {
   if (!googleReady()) return;
-  try {
-    const info = await rpc<CardInfo | null>("card_info", { code });
-    if (info) await updateCard(serviceAccountFromEnv(), ...convert(code, info));
-  } catch (error) {
-    console.error("No se ha actualizado la tarjeta de Google Wallet", error);
-  }
+  const info = await rpc<CardInfo | null>("card_info", { code });
+  if (info) await updateCard(serviceAccountFromEnv(), ...convert(code, info));
+}
+
+/** Manda un aviso a la tarjeta de Google. Devuelve si la tiene. */
+export async function notifyGoogle(code: string, message: { id: string; header: string; body: string }) {
+  if (!googleReady()) return false;
+  const info = await rpc<CardInfo | null>("card_info", { code });
+  return info ? notifyCard(serviceAccountFromEnv(), process.env.GOOGLE_WALLET_ISSUER_ID!, info.serial, message) : false;
 }

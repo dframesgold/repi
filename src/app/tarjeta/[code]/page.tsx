@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { connection } from "next/server";
 import QRCode from "qrcode";
 import { Pass } from "@/app/panel/pass";
 import { CustomerPage, Loading, Message } from "@/components/customer-page";
 import s from "@/components/customer.module.css";
 import { rpc, type CardInfo } from "@/lib/db";
+import { appleReady } from "@/lib/wallet/apple/repi";
 import { googleReady } from "@/lib/wallet/google/repi";
+import Consent from "./consent";
 import Refresh from "./refresh";
 
 export const metadata: Metadata = {
@@ -37,6 +40,9 @@ async function Card({ code, walletError }: { code: string; walletError: boolean 
   }
   if (!card) return <Message title="No encontramos esta tarjeta">Pide el QR en el mostrador para conseguir una nueva.</Message>;
 
+  const agent = (await headers()).get("user-agent") ?? "";
+  const android = /android/i.test(agent);
+  const iphone = /iphone|ipad/i.test(agent);
   const { shop } = card;
   const left = shop.goal - card.stamps;
   const qr = await QRCode.toString(code, { type: "svg", margin: 0, errorCorrectionLevel: "M" });
@@ -61,14 +67,21 @@ async function Card({ code, walletError }: { code: string; walletError: boolean 
       </div>
       {walletError && (
         <p role="alert" className={s.alert}>
-          No hemos podido abrir Google Wallet. Tu tarjeta sigue funcionando desde esta página.
+          No hemos podido preparar la tarjeta para Wallet. Tu tarjeta sigue funcionando desde esta página.
         </p>
       )}
-      {googleReady() && (
+      {/* iPadOS se presenta como Mac, así que en Mac enseñamos los dos. */}
+      {appleReady() && !android && (
+        <a className={`${s.button} ${s.dark}`} href={`/api/wallet/apple/${code}`}>
+          Añadir a Apple Wallet
+        </a>
+      )}
+      {googleReady() && !iphone && (
         <a className={`${s.button} ${s.dark}`} href={`/api/wallet/google/${code}`}>
           Guardar en Google Wallet
         </a>
       )}
+      {card.consent !== undefined && <Consent code={code} shop={shop.name} initial={card.consent} />}
       <p className={s.muted}>
         Para tenerla a mano, pulsa Compartir (iPhone) o el menú ⋮ (Android) y elige «Añadir a pantalla de inicio». No
         compartas este enlace: es tu tarjeta.
