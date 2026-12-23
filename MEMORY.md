@@ -31,11 +31,10 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - **Siguiente (desarrollo):**
   1. **Correos de alta:** el servidor de correo de prueba de Supabase solo escribe a los miembros de la organización. Hasta poner un SMTP propio (Resend con somosrepi.com), ningún negocio de fuera puede confirmar su cuenta.
   2. Probar en el iPhone y el Android el alta del cliente y el escáner. Google Wallet en el Android.
-  3. Revisar `feature/avisos` (Mario): incluye Apple Wallet (PR #6) y los avisos automáticos. Aplicar **antes** en Supabase `20261222010000_apple_wallet.sql` y `20261222020000_avisos.sql`, en ese orden.
-  4. Comprobar que el PR de Mario se despliega solo en Vercel, ahora que el repo es público.
-  5. Apple Developer (Diego) y activar Apple Wallet con `docs/APPLE_WALLET.md`.
+  3. **Avisos:** poner en Vercel `SUPABASE_SERVICE_ROLE_KEY` y `CRON_SECRET`, solo en *Production* y como *Sensitive*. Para la primera, mejor una clave secreta nueva (`sb_secret_…`) solo para esto, que se pueda revocar sin tocar nada más. Sin ellas lo demás funciona, pero los avisos no salen.
+  4. **Apple Wallet:** cuando Apple active la cuenta de Diego, crear el Pass Type ID `pass.com.somosrepi.loyalty` y el certificado, y poner las variables (`docs/APPLE_WALLET.md`). La clave privada y la solicitud (`pass.csr`) ya están en `certs/apple/` en el ordenador de Diego.
 - **Siguiente (negocio):** activar la renovación automática del dominio. La marca queda aplazada.
-- **Bloqueos:** Apple Developer (se paga el 22/12/2026).
+- **Bloqueos:** Apple Developer pedido el 23/12/2026. Falta el correo de activación.
 
 ---
 
@@ -74,7 +73,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 | 21/12/2026 | **Marca aplazada:** no se registra en la OEPM hasta ver que el negocio funciona | Ahorrar ~300 € al principio. Riesgo asumido: otro podría solicitarla antes |
 | 21/12/2026 | Correo principal de la empresa: **ventas@somosrepi.com** (botones de la web) | |
 | 19/12/2026 | **Los commits van solo a nombre de quien los hace.** Sin `Co-Authored-By` de la IA ni "Generated with…". Desactivado para Claude Code en `.claude/settings.json` | Decisión de Diego |
-| 22/12/2026 | El alta, la tarjeta web y el escáner llaman a funciones de la base de datos con la clave **publicable**, en lugar de usar la clave secreta de Supabase en el servidor. *Propuesta de Mario, a confirmar por Diego* | Un secreto menos que guardar. El rol público no lee ninguna tabla: cada función exige el código de la tarjeta o el token del empleado |
+| 22/12/2026 | El alta, la tarjeta web y el escáner llaman a funciones de la base de datos con la clave **publicable**, en lugar de usar la clave secreta de Supabase en el servidor. *Propuesta de Mario, revisada por Diego (con Claude) el 23/12/2026: correcta.* Única excepción: la tarea diaria de avisos, que usa la clave secreta solo en el servidor | Un secreto menos que guardar. El rol público no lee ninguna tabla: cada función exige el código de la tarjeta o el token del empleado |
 | 22/12/2026 | **Portada: la de Mario** (PR #5) en lugar de la de Diego | Elegida por Diego |
 | 22/12/2026 | **Repositorio público** en GitHub, hecho tras revisar que no hay secretos en el historial. Mario acepta que se vean los correos de sus commits antiguos | Vercel Hobby solo despliega los commits del dueño de la cuenta (Diego) en repos privados. Con el repo público se despliegan también los de Mario sin pagar Pro. Las claves nunca van en el repo: están en Vercel y en `.env.local` |
 
@@ -83,6 +82,22 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 23/12/2026 · Diego (con Claude) · Apple Wallet y avisos en `main`
+
+- Revisado y fusionado el **PR #7** (Apple Wallet y avisos automáticos). `npm run check` pasa: lint, tipos, 17 pruebas y build. Lo revisado:
+  - la clave secreta de Supabase solo la usa `/api/avisos`, que exige `CRON_SECRET`;
+  - las funciones de Apple piden el token de cada tarjeta;
+  - los avisos solo llegan a quien marcó la casilla y vienen apagados;
+  - borrar un cliente solo lo puede hacer el propietario.
+- Comprobado desde fuera que las dos migraciones están aplicadas en Supabase y que `reminders_claim` rechaza la clave publicable.
+- La vista previa de Vercel del PR de Mario salió en verde: con el repo público, sus commits ya se despliegan.
+- **Apple Developer** pedido por Diego (cuenta particular). Preparadas la clave y la solicitud del certificado en `certs/apple/` (no se suben).
+- **Siguiente:**
+  - variables de los avisos en Vercel;
+  - activar Apple Wallet en cuanto llegue el correo de Apple;
+  - SMTP propio para los correos de alta;
+  - probar en los dos móviles.
 
 ### 23/12/2026 · Mario (con Claude) · Al día con `main`
 
