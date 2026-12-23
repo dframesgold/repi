@@ -10,8 +10,8 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 
 *Actualizar en cada sesión.*
 
-- **Fase:** 0 → 1. Web y panel con Supabase en revisión.
-- **Última actualización:** 22/12/2026
+- **Fase:** 1. Web, panel, alta y escáner fusionados en `main` (PR #5) y publicados en Vercel. Falta probarlos en los móviles.
+- **Última actualización:** 23/12/2026
 - **Reparto:**
   - **Diego + IA:** desarrollo.
   - **Mario:** redes sociales, logo y vídeos.
@@ -21,18 +21,19 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
   - cuentas de Instagram y TikTok;
   - lista de tareas, arquitectura y repositorio en GitHub (Mario invitado);
   - **esqueleto del proyecto**: Next.js 16, TypeScript y Tailwind 4, con las 4 pantallas provisionales (web, panel, alta `/t/[code]`, escáner `/escanear/[token]`), `/api/health`, `.env.example` y comprobación automática en GitHub (PR #1, fusionado en `main`);
-  - **web y panel** en `codex/repi-panel-supabase`. Acceso al panel con Supabase y demo independiente.
+  - **web de Mario** (elegida por Diego), panel con Supabase, alta `/t/{slug}`, tarjeta web, escáner y Google Wallet: PR #5, fusionado en `main` el 22/12/2026;
+  - **Vercel** (cuenta de Diego, región Frankfurt): **somosrepi.com** es el dominio principal (www redirige a él), `app.somosrepi.com` añadido y variables de Supabase y Google puestas;
+  - **Supabase** (de Mario, Frankfurt) con las tres migraciones aplicadas;
   - marca "repi" libre en TMview (búsqueda de Diego, 21/12/2026);
-  - **Google Wallet configurado y comprobado** (ver Decisiones). Las credenciales están en `certs/` y en `.env.local` de Diego.
+  - **Google Wallet configurado y comprobado** (ver Decisiones). Las credenciales están en `certs/` y en `.env.local` de Diego, y en las variables de Vercel.
 - **Móviles de prueba:** hay un iPhone y un Android.
 - **Correo principal de la empresa:** ventas@somosrepi.com.
 - **Siguiente (desarrollo):**
-  1. Cuentas: **Vercel (Diego)**, **Supabase (creado en Frankfurt)** y Apple Developer (Diego, 22/12/2026). PR #2 (web) fusionado en `main`. La web de Mario con panel conectado está en `codex/repi-panel-supabase`: se compara con la de `main` en la vista previa de Vercel antes de decidir.
-  2. Revisar y fusionar `feature/alta-escaner` (Mario): web, panel, alta, tarjeta web, escáner y núcleo.
-  3. Configurar las dos variables públicas de Supabase en Vercel y probar el alta por correo.
-  4. Probar alta y escáner en el iPhone y el Android.
-  5. Google Wallet en el Android, con las claves de Diego.
-  6. Apple Wallet: código en `feature/apple-wallet`. Falta la cuenta, el certificado y probarlo (`docs/APPLE_WALLET.md`).
+  1. **Correos de alta:** el servidor de correo de prueba de Supabase solo escribe a los miembros de la organización. Hasta poner un SMTP propio (Resend con somosrepi.com), ningún negocio de fuera puede confirmar su cuenta.
+  2. Probar en el iPhone y el Android el alta del cliente y el escáner. Google Wallet en el Android.
+  3. Revisar `feature/avisos` (Mario): incluye Apple Wallet (PR #6) y los avisos automáticos. Aplicar **antes** en Supabase `20261222010000_apple_wallet.sql` y `20261222020000_avisos.sql`, en ese orden.
+  4. Comprobar que el PR de Mario se despliega solo en Vercel, ahora que el repo es público.
+  5. Apple Developer (Diego) y activar Apple Wallet con `docs/APPLE_WALLET.md`.
 - **Siguiente (negocio):** activar la renovación automática del dominio. La marca queda aplazada.
 - **Bloqueos:** Apple Developer (se paga el 22/12/2026).
 
@@ -64,7 +65,7 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 | 19/12/2026 | **Nombre: Repi.** Dominios **repicard.es** (principal) y **repicard.com** | Corto y recuerda a "repetir". Descartados: Rapi (suena igual que RappiCard), Kuru, Loyo, Fidly, Tappi y otros por parecerse a apps de fidelización |
 | 19/12/2026 | Stack: **Next.js + TypeScript + Supabase (UE) + Vercel (UE) + Stripe + Resend** | Un solo proyecto, sin servidores propios, datos en la UE. Detalle en `docs/ARQUITECTURA.md` |
 | 19/12/2026 | Sin apps nativas: Wallet para el cliente y web (PWA) para el escáner del empleado | Menos trabajo; no hay que publicar en tiendas |
-| 19/12/2026 | Repositorio privado en GitHub. Trabajo con ramas y Pull Requests | Colaborar entre los dos sin pisarnos |
+| 19/12/2026 | Repositorio privado en GitHub. Trabajo con ramas y Pull Requests (**pasa a público el 22/12/2026**, ver abajo) | Colaborar entre los dos sin pisarnos |
 | 19/12/2026 | Código en inglés; documentos, textos de la app, commits y PRs en español | |
 | 20/12/2026 | **Dominio: somosrepi.com** (en lugar de repicard). Web en somosrepi.com, panel, escáner y API en app.somosrepi.com, QR en somosrepi.com/t/{código} | Comprado en Porkbun, que lleva también el DNS y el reenvío de correo |
 | 20/12/2026 | Reparto: Diego desarrolla con IA; Mario lleva redes, logo y vídeos | |
@@ -74,12 +75,22 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 | 21/12/2026 | Correo principal de la empresa: **ventas@somosrepi.com** (botones de la web) | |
 | 19/12/2026 | **Los commits van solo a nombre de quien los hace.** Sin `Co-Authored-By` de la IA ni "Generated with…". Desactivado para Claude Code en `.claude/settings.json` | Decisión de Diego |
 | 22/12/2026 | El alta, la tarjeta web y el escáner llaman a funciones de la base de datos con la clave **publicable**, en lugar de usar la clave secreta de Supabase en el servidor. *Propuesta de Mario, a confirmar por Diego* | Un secreto menos que guardar. El rol público no lee ninguna tabla: cada función exige el código de la tarjeta o el token del empleado |
+| 22/12/2026 | **Portada: la de Mario** (PR #5) en lugar de la de Diego | Elegida por Diego |
+| 22/12/2026 | **Repositorio público** en GitHub, hecho tras revisar que no hay secretos en el historial. Mario acepta que se vean los correos de sus commits antiguos | Vercel Hobby solo despliega los commits del dueño de la cuenta (Diego) en repos privados. Con el repo público se despliegan también los de Mario sin pagar Pro. Las claves nunca van en el repo: están en Vercel y en `.env.local` |
 
 ---
 
 ## Registro de sesiones
 
 *Lo más nuevo arriba. Formato: fecha, quién, qué se hizo, decisiones y siguiente paso.*
+
+### 23/12/2026 · Mario (con Claude) · Al día con `main`
+
+- `feature/avisos` junta el PR #6 y los avisos con lo último de `main`. **Con revisar esta basta.**
+- `app.somosrepi.com` lleva al panel de `somosrepi.com/panel`, con una redirección en `next.config.ts` (no hace falta `proxy`). Así la sesión y los enlaces de confirmación usan un solo dominio. La API y el escáner siguen respondiendo en `app.`.
+- Comprobado en la web publicada: portada, acceso al panel y conexión con la base de datos.
+- Commits de Mario con el correo noreply de GitHub desde hoy.
+- **Siguiente:** SMTP para los correos de alta y prueba en los dos móviles.
 
 ### 22/12/2026 · Mario (con Claude) · Avisos automáticos
 
@@ -105,6 +116,19 @@ Memoria compartida del proyecto. Aquí apuntamos **qué hemos hecho, qué hemos 
 - Probado con certificados de prueba: firma, registro, cambios y descarga. **Sin probar con Apple ni en un iPhone real.** 15 pruebas, linter, tipos y build correctos.
 - Pendiente: al cambiar el color, el premio o el nombre del negocio, las tarjetas ya instaladas no se actualizan hasta el siguiente sello.
 - **Siguiente:** cuenta de Apple Developer y seguir `docs/APPLE_WALLET.md`.
+
+### 22/12/2026 · Diego (con Claude) · Web de Mario publicada
+
+- Elegida la **portada de Mario**. Fusionado el PR #5 en `main` con un commit de Diego, porque Vercel Hobby no despliega los commits de Mario mientras el repo sea privado. `npm run check` pasa: lint, tipos, 13 pruebas y build.
+- **Vercel:** somosrepi.com es el dominio principal (www redirige), `app.somosrepi.com` añadido, y puestas las variables `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_APP_URL`, `GOOGLE_WALLET_ISSUER_ID` y `GOOGLE_SERVICE_ACCOUNT_JSON_BASE64` (esta última marcada como Sensitive).
+- **Repositorio público.** Antes se revisaron los 20 commits de todas las ramas y PRs, los textos y comentarios de los PRs y el único force-push:
+  - no hay ninguna clave ni certificado, y nunca se subió `.env`, `certs/` ni el JSON de Google;
+  - la clave de Google no aparece en el código que llega al navegador;
+  - las funciones de Supabase siguen siendo seguras con el SQL a la vista.
+  
+  Lo único visible son los correos de los commits antiguos de Mario, que lo acepta. A partir de ahora, correo noreply de GitHub (regla en `AGENTS.md`).
+- Activados en GitHub **secret scanning** y **push protection**: GitHub bloquea un push que lleve una clave. En Vercel hay que mantener activada la protección de forks (Settings → Git → Git Fork Protection).
+- **Siguiente:** comprobar que el próximo PR de Mario se despliega en Vercel, probar en los dos móviles y darse de alta en Apple Developer.
 
 ### 22/12/2026 · Mario (con Claude) · Alta del cliente y escáner
 
